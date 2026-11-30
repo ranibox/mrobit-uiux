@@ -1010,6 +1010,19 @@ body.dark .insp .kgrid div{background:#223047}
 .how .i .ob{width:14px;height:14px;border-radius:50%;background:var(--ai)}.how code{font-family:inherit;font-weight:800;color:var(--accent)}
 .rec button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 6px;border-radius:7px;font-size:12px;color:var(--text)}.rec button:hover{background:#f3f5fa}.rec button svg{color:var(--text-3)}.rec button small{margin-left:auto;color:var(--text-3);font-size:11px;white-space:nowrap}
 body.dark .nowc{background:var(--surface)}body.dark .how div{background:#223047}body.dark .how .i{background:var(--surface)}body.dark .ctxpage{background:#223047}
+
+/* ===== 공간 카드 등장·사라짐 (SPEC-02) ===== */
+.aic{transition:opacity .15s,padding .2s,min-width .2s}
+.aicall.hide{visibility:hidden}.aicall.hide .aic{pointer-events:none}
+.aicall.mini .aic:not(.hot):not(:hover),.aicall.moving .aic:not(.hot){min-width:0;padding:3px;background:transparent;box-shadow:none;backdrop-filter:none;border-color:transparent}
+.aicall.mini .aic:not(.hot):not(:hover) .t,.aicall.mini .aic:not(.hot):not(:hover) .v,.aicall.mini .aic:not(.hot):not(:hover) small,
+.aicall.moving .aic:not(.hot) .t,.aicall.moving .aic:not(.hot) .v,.aicall.moving .aic:not(.hot) small{display:none}
+.aicall.mini .aic:not(.hot):not(:hover) .n,.aicall.moving .aic:not(.hot) .n{width:20px;height:20px;border-radius:7px;font-size:11px;box-shadow:0 3px 10px rgba(91,75,214,.35)}
+.aicall.mini .aic:hover{z-index:300}
+.sptg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-3);cursor:pointer;user-select:none;white-space:nowrap}
+.sptg i{position:relative;width:26px;height:15px;border-radius:8px;background:#c7cede;transition:background .2s}
+.sptg i::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,.7,.2,1)}
+.sptg.on{color:#5b4bd6}.sptg.on i{background:var(--ai)}.sptg.on i::after{transform:translateX(11px)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -1104,6 +1117,7 @@ const NOTES={
  'S00-H-10':{t:'Start Hub — 데이터가 없을 때 (사용자 / 관리자)',ch:'연결된 데이터가 하나도 없으면 연결 현황 0 + 「미연결」, 검색창 비활성(「연결된 데이터가 없어 아직 검색할 수 없어요」). 가운데 [데이터 준비] 4단계: BITHUB 데이터 연결 → 도면 등록(EPnID 객체화) → 3D 모델 등록 → 태그 매핑 확인, 진행 막대 + 단계 상태. 사용자(고객)는 상태만, 관리자(위엠비)는 단계별 담당 + [설정화면에서 열기]. 오른쪽 [기다리는 동안]: 샘플 계통 둘러보기 · 사용 가이드 · 담당자 문의(관리자는 고객 담당자 초대). 인사말·서술형 없이 시스템 무드 유지.',mo:'진행 중 단계만 포인트 컬러, 완료는 초록 체크. 모든 단계 완료 시 일반 Start Hub로 전환.',em:'L1 — 비어 있어도 「무엇이 진행 중인지」 보인다',dev:'판정 = BITHUB 연결 태그 0 또는 도면 0. 역할 = 사용자 권한(설정화면 접근 가능 여부). 샘플 계통은 별도 테넌트/샘플 데이터셋, 상단 「샘플」 배지. 시안은 상단 [시안] 스위치로 3상태 비교.'},
  'S02-Z-01':{t:'통합 조회 첫 화면 — 선택 없음',ch:'진입 시 아무 설비도 선택하지 않는다(트리 모두 접힘, 3D 전체 보기, 도면 강조 없음, BITBOX 맥락 = 화면). 대신 볼 곳은 알려준다: 탐색 패널 위 계통 요약(설비·도면·3D 수 + 주의 1), 주의 설비 행에 주황 점, 3D 하단 안내 한 줄(클릭/오브 끌어다 놓기, 첫 선택 시 사라짐). 그래프 뷰어 = 계통 노선도 전체, [선택 중심]·[영향 보기]는 비활성(「설비를 선택하면 켜져요」). 문서 뷰어 = 이 계통 문서 목록. 인스펙터 = 계통 요약 + 주의 설비 바로가기.',mo:'안내 한 줄은 첫 선택 시 0.3초 페이드아웃.',em:'L0',dev:'마지막 선택 복원은 하지 않음(진입 = 계통 단위). 딥링크로 태그가 오면 그 태그 선택으로 시작.'},
  'S90-G-08':{t:'BITBOX — 선택 없이 열었을 때',ch:'맥락 칩 자리에 화면 맥락(예: 자산 › 통합 조회 · CCW 계통)을 점선 칩으로. 첫 화면: 작은 캐릭터 + 「무엇을 확인할까요?」 → 지금 계통 상황(Live Brief 한 줄 + 바로가기) → 설비를 지정하는 3가지 방법(오브 끌어다 놓기 · 클릭 · @태그) → 계통 단위 추천 질문 3개 → 최근 대화 2건.',mo:'설비를 선택하면 맥락 칩·첫 화면이 설비 기준(S90-G-07)으로 바뀜.',em:'L1',dev:'화면 맥락 = 현재 라우트 + 계통. 질문은 계통 범위로 해석. 최근 대화 = 사용자별 대화 기록 API.'},
+ 'SPEC-02':{t:'공간 카드 등장·사라짐 규칙 (근거 말풍선 · 정보 팝업)',ch:'패널이 원본, 3D 카드는 그 근거를 비춘 것. ① 근거 말풍선 3단계 — 펼침(답변 직후·칩 hover·점 hover) / 번호 점(카메라 조작 중, 다른 설비 선택 시, 오브로 정보 팝업을 연 동안) / 숨김(공간에 표시 끔). ② [지우기] 대신 답변마다 [공간에 표시] 토글: 끄면 3D·도면 근거 표시가 숨겨지고, 다시 켜면 그 답의 근거가 다시 펼쳐짐. 이전 답변의 토글을 켜면 그 답 기준으로 바뀜(한 번에 한 답만). ③ 정보 팝업은 질문을 보내면 닫히고, 닫히면 접혀 있던 말풍선이 다시 펼쳐짐. ④ 새 질문·새 대화 시 이전 근거는 사라짐.',mo:'등장 120ms 간격 순차, 접힘·펼침 200ms, 숨김 150ms 페이드. 카메라 조작이 끝나고 0.4초 뒤 다시 펼침.',em:'L1 — 「정신없음」을 「필요할 때만 보임」으로',dev:'상태 = { show, mini, moving } 세 가지 플래그. 최대 펼침 개수 제한은 두지 않음(11/30 결정).'},
  'S90-G-02':{t:'BITBOX 패널 — 맥락 중심 구조',ch:'헤더: 캐릭터(오브) + BITBOX AI + 연결 상태 점. API 배지·온톨로지 문구 등 기술 정보는 숨기고, 상단에 [맥락 칩](선택 설비명 · 태그 · 참조 소스 3D/도면/문서/운전) 1줄. 첫 화면은 인사 + 선택 설비 기준 추천 질문 3개(5개 → 3개). 폭 400px, 워크스페이스를 밀어내며 열림(가리지 않음).',mo:'패널 열림 280ms, 추천 카드 hover 1px 상승.',em:'L1',dev:'헤더 BITBOX 버튼 · 3D 오브 · Ctrl+J로 열기. 연결 실패 시 상태 점 주황 + \"AI 서버 연결 필요\" 한 줄(설정화면 링크는 관리자에게만).'},
  'S90-D6-02':{t:'BITBOX 오브(웸빗 펫) — 상태 표현',ch:'기존 구 캐릭터에 눈을 살려 5가지 상태: 대기(4초 주기 약한 호흡 + 가끔 눈 깜빡임) / 듣기(링 확산) / 생각 중(블루→보라 링 회전 + 눈이 좌우로) / 답변 중(보라 글로우 맥박) / 경보(주황 링). 답이 공간 근거를 가지면 오브가 해당 말풍선 옆으로 날아가 \"여기예요\" 후 복귀. 헤더·패널·3D 오브가 같은 상태를 공유.',mo:'이동 700ms cubic-bezier(.3,.7,.2,1), 말풍선 2.5초. OS 동작 줄이기 시 모든 루프 정지.',em:'L2',dev:'CSS만으로 구현(이미지 불필요), 크기는 --s 변수 하나. 기존 \"드래그해 객체에 놓으면 그 객체를 질문\" 기능 유지.'},
  'S90-G-01':{t:'공간 답변 — 3D·도면 위 말풍선',ch:'답변에 위치 근거가 있으면 채팅창 밖, 실제 설비 위에 번호 말풍선(설비명 · 핵심 수치 · 한 줄 해석)을 띄운다. 수치 경고는 주황. 동시에 도면 기호도 보라 맥박 강조, 첫 번째 근거로 3D 줌인. 패널에 \"근거 위치 n곳 표시 · 지우기\". 3D가 없는 화면이면 [3D에서 보기]로 이동.',mo:'말풍선 순차 등장 120ms 간격, 앵커 점 맥박 1.6초.',em:'L2',dev:'말풍선 좌표 = 태그 3D 바운딩 박스 상단 → 화면 투영, 매 프레임 갱신(DOM 오버레이, 3D 재렌더 없음). 화면 밖이면 숨김.'},
@@ -1576,6 +1590,7 @@ function dwgSVG(){
 }
 let SELTAG=null;
 function selectTag(id,src){
+  if(src!=='ai'&&typeof AI!=='undefined'&&AI.calls&&AI.calls.length)spMini(true);
   SELTAG=id;const wh=$('#wsHint');if(wh)wh.classList.add('gone');if(RN[id]){RV.sel=id;if($('#rv'))rvRender()}
   if(state.railMode==='insp'&&state.lnav)renderLnav();
   if(typeof AI!=='undefined'&&src!=='ai'){AI.ctx=id;if(AI.open){renderCtx();if($('#bbxBody .bbx-hero'))renderHome()}}
@@ -1834,7 +1849,7 @@ function renderHome(){const id=AI.ctx,nm=id?tagName(id):null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function ask(q){
   if(AI.busy||!q.trim())return;AI.busy=true;if(!AI.open)bbxToggle(true);const body=$('#bbxBody');if(body.querySelector('.bbx-hero'))body.innerHTML='';
-  clearSpatial();$('#bbxIn').value='';$('#bbxSend').disabled=true;
+  clearSpatial();orbPopClose();AI.spShow=true;spMini(false);document.querySelectorAll('.sptg.on').forEach(x=>x.classList.remove('on'));$('#bbxIn').value='';$('#bbxSend').disabled=true;
   const sc=Object.values(SCEN).find(x=>x.keys.some(k=>q.includes(k)))||SCEN.cause;
   body.insertAdjacentHTML('beforeend','<div class="msg-u"><div>'+(AI.ctx?'<span class="ctx">@'+tagName(AI.ctx)+'</span>':'')+q.replace(/</g,'&lt;')+'</div></div>');
   const a=document.createElement('div');a.className='msg-a';a.innerHTML='<span class="bot flat"><span class="eyes"><i></i><i></i></span></span><div class="ab"><div class="aisteps" data-pin="S90-G6-01"><div class="ssum">'+svgI(IC.spark,12)+'<span></span></div>'+sc.steps.map(s=>'<div class="st"><i></i>'+s[0]+'<small>'+s[1]+'</small></div>').join('')+'</div><div class="ans"></div></div>';
@@ -1851,7 +1866,7 @@ async function ask(q){
   ab.insertAdjacentHTML('beforeend','<div class="ev-hd" data-pin="S90-G-03">근거 · 공간에서 보기<span class="conf"><i></i>'+sc.conf+'</span></div><div class="evs">'+sc.ev.map((e,j)=>'<button class="ev" style="animation-delay:'+j*60+'ms" data-i="'+j+'">'+(e.c?'<span class="n">'+e.c+'</span>':'<span class="n" style="background:#c7cede">'+svgI(IC[e.k],10)+'</span>')+'<span class="t"><b>'+e.b+'</b><small>'+svgI(IC[e.k],10)+KLBL[e.k]+' · '+e.s+'</small></span></button>').join('')+'</div>');
   const has3d=!!$('#c3d');
   if(sc.calls.length){
-    if(has3d){ab.insertAdjacentHTML('beforeend','<div class="spnote">'+svgI(IC.spark,14)+'3D와 도면에 근거 위치 '+sc.calls.length+'곳을 표시했어요<button class="clr">지우기</button></div>');showSpatial(sc)}
+    if(has3d){ab.insertAdjacentHTML('beforeend','<div class="spnote">'+svgI(IC.spark,14)+'근거 위치 '+sc.calls.length+'곳 · 3D와 도면<label class="sptg on" data-pin="SPEC-02">공간에 표시<i></i></label></div>');showSpatial(sc)}
     else ab.insertAdjacentHTML('beforeend','<div class="spnote">'+svgI(IC['3d'],14)+'근거 위치 '+sc.calls.length+'곳을 3D에서 볼 수 있어요<button class="go3">3D에서 보기</button></div>');
   }
   ab.insertAdjacentHTML('beforeend','<div class="acts2" data-pin="S90-G-04">'+sc.acts.map(x=>'<button class="'+(x[2]?'pri':'')+'">'+svgI(IC[x[0]],13)+x[1]+'</button>').join('')+'</div><div class="fups">'+sc.fup.map(f=>'<button data-q="'+f+'">'+svgI('<path d="M5 12h14M13 6l6 6-6 6"/>',12)+f+'</button>').join('')+'</div><div class="fb"><button title="도움이 됐어요">'+svgI('<path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/>',13)+'</button><button title="아쉬워요">'+svgI('<path d="M17 14V3h4v11zM17 14l-4 7a2 2 0 0 1-3-2l1-5H5a2 2 0 0 1-2-2l2-7a2 2 0 0 1 2-2h10"/>',13)+'</button><button title="복사">'+svgI('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',13)+'</button></div>');
@@ -1859,7 +1874,7 @@ async function ask(q){
   ab.querySelectorAll('.ev').forEach(b=>{const e=sc.ev[+b.dataset.i];
     b.onmouseenter=()=>linkTo(b,e.c);b.onmouseleave=()=>linkTo(null);
     b.onclick=()=>{if(e.tag){if(!$('#c3d')){location.hash='#/assets/workspace';setTimeout(()=>{showSpatial(sc);selectTag(e.tag,'ai')},700);return}selectTag(e.tag,'ai')}else if(e.doc){wsOpenPane('doc');toast('문서 뷰어에서 「'+e.b+'」를 열었어요.')}else if(e.k==='graph'){rvOpenImpact(AI.ctx||'0-36611-M-PP-01A')}else toast('「'+e.b+'」 상세를 열어요.')}});
-  const clr=ab.querySelector('.clr');if(clr)clr.onclick=()=>{clearSpatial();clr.closest('.spnote').remove()};
+  const tg=ab.querySelector('.sptg');if(tg){tg._sc=sc;tg.onclick=e=>{e.preventDefault();spToggle(tg)}}
   const g3=ab.querySelector('.go3');if(g3)g3.onclick=()=>{location.hash='#/assets/workspace';setTimeout(()=>showSpatial(sc),700)};
   ab.querySelectorAll('.acts2 button').forEach(b=>b.onclick=()=>{if(b.textContent.includes('영향')){rvOpenImpact(AI.ctx||'0-36611-M-PP-01A');return}toast('「'+b.textContent+'」 — 다음 단계 화면으로 이어져요 (시안).')});
   ab.querySelectorAll('.rpath .nd').forEach(n=>n.onclick=()=>selectTag(n.dataset.tag,'ai'));const rg=ab.querySelector('.rpath .go');if(rg)rg.onclick=()=>rvOpenImpact(AI.ctx||'0-36611-M-PP-01A');
@@ -1874,11 +1889,11 @@ function rpathHTML(){const N=(t,l,c,x)=>'<span class="nd '+(c||'')+'" data-tag="
   +'<div class="ln">'+N('0-36611-M-PP-01A','CCWP A')+A('예비로 대기',1)+N('0-36611-M-PP-01B','CCWP B','h','자동 기동 · 약 30초')+'</div>'
   +'<div class="ln">'+N('0-36616-M-TK-01','HEAD TK','h','수위 감시')+'<span class="ar">전환 중 보충수 공급</span></div>'
   +'<div class="ex">'+svgI(IC.spark,11)+'AI 추론 관계 1건(PT-001 → CCWP B 기동 신호)은 확인 전이라 근거에서 뺐어요</div><button class="go">'+svgI(IC.graph,13)+'그래프 뷰어에서 영향 범위 보기</button></div>'}
-function showSpatial(sc){
-  AI.calls=sc.calls.slice();renderCalls();
+function showSpatial(sc,noPoint){
+  AI.calls=sc.calls.slice();AI.spSc=sc;AI.spShow=true;renderCalls();spApply();
   const first=sc.calls[0];if(first&&V3)aiFrame(sc.calls);
   document.querySelectorAll('#dwgSvg .sym').forEach(g=>g.classList.toggle('ai',sc.calls.some(c=>c.tag===g.dataset.tag)));
-  setTimeout(()=>orbPoint(first),900);
+  if(!noPoint)setTimeout(()=>orbPoint(first),900);
 }
 function aiFrame(calls){const ps=calls.map(c=>TAG_POS[c.tag]).filter(Boolean);if(!ps.length)return;
   const cx=ps.reduce((a,p)=>a+p[0],0)/ps.length,cz=ps.reduce((a,p)=>a+p[1],0)/ps.length;
@@ -1886,8 +1901,8 @@ function aiFrame(calls){const ps=calls.map(c=>TAG_POS[c.tag]).filter(Boolean);if
   const t=V3.controls.target,f=t.clone(),off=V3.camera.position.clone().sub(t),o0=off.clone(),to=off.clone().setLength(dist),t0=performance.now();
   const st=k=>{const p=Math.min(1,(k-t0)/700),e=1-Math.pow(1-p,3);t.set(f.x+(cx-f.x)*e,f.y,f.z+(cz+4-f.z)*e);V3.camera.position.copy(t).add(o0.clone().lerp(to,e));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 function clearSpatial(){AI.calls=[];const c=$('#aiCalls');if(c)c.innerHTML='';document.querySelectorAll('#dwgSvg .sym.ai').forEach(g=>g.classList.remove('ai'));linkTo(null)}
-function renderCalls(){const c=$('#aiCalls');if(!c)return;c.innerHTML=AI.calls.map((k,i)=>'<div class="aic" data-n="'+k.n+'" style="animation-delay:'+i*120+'ms"><div class="h"><span class="n">'+k.n+'</span>'+k.h+'</div><div class="v'+(k.w?' w':'')+'">'+k.v+'</div><small>'+k.s+'</small></div>').join('');
-  c.querySelectorAll('.aic').forEach(el=>el.onclick=()=>{const k=AI.calls.find(x=>x.n==el.dataset.n);if(k)selectTag(k.tag,'ai')});posCalls()}
+function renderCalls(){const c=$('#aiCalls');if(!c)return;c.innerHTML=AI.calls.map((k,i)=>'<div class="aic" data-n="'+k.n+'" style="animation-delay:'+i*120+'ms"><div class="h"><span class="n">'+k.n+'</span><span class="t">'+k.h+'</span></div><div class="v'+(k.w?' w':'')+'">'+k.v+'</div><small>'+k.s+'</small></div>').join('');
+  c.querySelectorAll('.aic').forEach(el=>el.onclick=()=>{const k=AI.calls.find(x=>x.n==el.dataset.n);spMini(false);if(k)selectTag(k.tag,'ai')});spApply();posCalls()}
 function posCalls(){const c=$('#aiCalls');if(!c||!AI.calls.length||!V3||typeof THREE==='undefined')return;if(!c.children.length){renderCalls();return}
   const w=c.clientWidth,h=c.clientHeight;
   c.querySelectorAll('.aic').forEach(el=>{const k=AI.calls.find(x=>x.n==el.dataset.n);const p=TAG_POS[k.tag];if(!p)return;const v=new THREE.Vector3(p[0],2.5,p[1]).project(V3.camera);
@@ -2159,6 +2174,17 @@ function noctxHTML(){return '<div class="bsec" data-pin="S90-G-08"><div class="h
  +'<div class="bsec rec-wrap"><div class="hd2">최근 대화</div><div class="rec"><button data-q="CCWP A 진동이 높은 원인 후보는?">'+svgI('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',13)+'CCWP A 진동 원인 후보<small>오늘 13:50</small></button><button data-q="교체용 베어링 재고는 언제 들어와?">'+svgI('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',13)+'베어링 재고 · 입고 일정<small>어제</small></button></div></div>'}
 function bindNoctx(){const b=$('#ncBrief');if(b)b.onclick=()=>{location.hash='#/brief'};document.querySelectorAll('#bbxBody .rec button').forEach(x=>x.onclick=()=>ask(x.dataset.q))}
 
+
+/* ============ 공간 카드 등장·사라짐 (SPEC-02) ============ */
+function spApply(){const c=$('#aiCalls');if(c){c.classList.toggle('hide',AI.spShow===false);c.classList.toggle('mini',!!AI.spMiniOn)}
+  document.querySelectorAll('#dwgSvg .sym').forEach(g=>g.classList.toggle('ai',AI.spShow!==false&&AI.calls.some(k=>k.tag===g.dataset.tag)));
+  document.querySelectorAll('.sptg').forEach(t=>t.classList.toggle('on',AI.spShow!==false&&t._sc===AI.spSc))}
+function spMini(v){AI.spMiniOn=v;spApply()}
+function spToggle(tg){const sc=tg._sc;if(tg.classList.contains('on')){AI.spShow=false;linkTo(null);spApply();return}
+  const go=()=>{spMini(false);showSpatial(sc,true)};if(!$('#c3d')){location.hash='#/assets/workspace';setTimeout(go,700)}else go()}
+function spMoveWatch(){const cv=$('#c3d');if(!cv||cv._spw)return;cv._spw=1;let t=0;const on=()=>{const c=$('#aiCalls');if(c)c.classList.add('moving');clearTimeout(t)},off=d=>{clearTimeout(t);t=setTimeout(()=>{const c=$('#aiCalls');if(c)c.classList.remove('moving')},d)};
+  cv.addEventListener('pointerdown',on);document.addEventListener('pointerup',()=>off(400));cv.addEventListener('wheel',()=>{on();off(500)},{passive:true})}
+
 /* ============ 오브 끌어다 묻기 (S90-D6-03) ============ */
 const TINFO={'0-36611-M-PP-01A':[['진동','7.1 mm/s',1],['토출 압력','7.3 bar(g)'],['운전 시간','1,284 h']],'0-36611-M-PP-01B':[['상태','대기 · 예비'],['토출 압력','8.3 bar(g)',1]],'0-36612-M-HE-01A':[['출구 온도','38.4 °C'],['유량','412 m³/h']],'0-36612-M-HE-01B':[['출구 온도','37.9 °C'],['유량','405 m³/h']],'0-36616-M-TK-01':[['액위','1,036 mm'],['저액위 기준','500 mm']],'0-36610-J-CC-PT-001':[['공급 압력','7.2 bar(g)',1],['LO 기준','7.5 bar(g)']]};
 const tInfo=id=>TINFO[id]||[['상태','운전 중'],['최근 점검','11.12']];
@@ -2177,14 +2203,14 @@ function orbDragInit(o){if(o._drag)return;o._drag=1;
       o.classList.remove('dragging');document.body.classList.remove('orb-dragging');document.querySelectorAll('#dwgSvg .sym.orbt').forEach(x=>x.classList.remove('orbt'));g.remove();ring.remove();
       if(tgt)orbDrop(tgt.tag);else toast('설비 위에 놓으면 그 설비 정보와 BITBOX 패널이 열려요.')};
     document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)})}
-function orbDrop(id){if(AI.busy)return;clearSpatial();selectTag(id,'orb');AI.ctx=id;AI.fresh=1;
+function orbDrop(id){if(AI.busy)return;selectTag(id,'orb');AI.ctx=id;AI.fresh=1;
   if(!AI.open)bbxToggle(true);else{renderCtx()}$('#bbxBody').innerHTML='';renderHome();
   setTimeout(()=>orbPop(id),AI.open?650:650)}
 function orbPop(id){const pn=$('#c3d')&&$('#c3d').closest('.pane');if(!pn)return;orbPopClose();const t=XTAGS.find(x=>x[0]===id);if(!t)return;
   const d=document.createElement('div');d.className='opop';d.id='orbPop';d.dataset.tag=id;d.setAttribute('data-pin','S90-D6-03');
   d.innerHTML='<div class="h"><b>'+rnName(id)+'</b><button aria-label="닫기">'+svgI('<path d="M6 6l12 12M18 6L6 18"/>',12)+'</button></div><small>'+id+' · '+t[1].replace(/\s*\(.*\)$/,'')+'</small><dl class="kv">'+tInfo(id).map(k=>'<dt>'+k[0]+'</dt><dd class="'+(k[2]?'w':'')+'">'+k[1]+'</dd>').join('')+'</dl><div class="cc"><span>3D '+t[4].length+'</span><span>도면 '+t[3].length+'</span><span>문서 '+t[2].length+'</span><span>관계 '+relCnt(id)+'</span></div><div class="ft">'+svgI(IC.spark,11)+'BITBOX 패널을 이 설비 기준으로 구성했어요</div>';
   pn.appendChild(d);d.querySelector('button').onclick=e=>{e.stopPropagation();orbPopClose()};d.addEventListener('pointerdown',e=>e.stopPropagation());posOrbPop();setTimeout(placePins,80)}
-function orbPopClose(){const d=$('#orbPop');if(d)d.remove()}
+function orbPopClose(){const d=$('#orbPop');if(d){d.remove();if(AI.calls.length)spMini(false)}}
 function posOrbPop(){const d=$('#orbPop'),cv=$('#c3d');if(!d||!cv||!V3||typeof THREE==='undefined')return;const p=TAG_POS[d.dataset.tag];if(!p)return;
   const pr=d.parentElement.getBoundingClientRect(),cr=cv.getBoundingClientRect();const v=new THREE.Vector3(p[0],2.5,p[1]).project(V3.camera);
   const x=cr.left-pr.left+(v.x+1)/2*cr.width,y=cr.top-pr.top+(1-v.y)/2*cr.height;d.classList.toggle('off',v.z>1||x<0||x>pr.width||y<60||y>pr.height);d.style.left=Math.max(130,Math.min(pr.width-130,x))+'px';d.style.top=y+'px'}
@@ -2233,7 +2259,7 @@ function bindView(){
   document.querySelectorAll('.stp .go').forEach(b=>b.onclick=()=>{location.hash='#/studio/3d-studio';setTimeout(()=>toast('설정화면에서 해당 단계를 열었어요 (시안).'),500)});
   const kp=document.querySelectorAll('.kpi b[data-to]');
   if(kp.length){const first=!sessionStorageSafe('hubSeen');kp.forEach(b=>{const to=+b.dataset.to;if(!first){b.textContent=to.toLocaleString();return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/800);const e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-  init3D();initWS();initMinimap();initDwg();init3DLens();bindOrb();initRV();bindDocList();initStudio();
+  init3D();initWS();initMinimap();initDwg();init3DLens();bindOrb();initRV();bindDocList();spMoveWatch();initStudio();
   const db=$('#dispBtn');if(db)db.onclick=()=>{document.body.classList.toggle('display-mode');db.textContent=document.body.classList.contains('display-mode')?'⤡ 기본 크기':'⤢ 표시 모드';setTimeout(placePins,50)};
 }
 function sessionStorageSafe(k){try{const v=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');return v}catch(e){const v=mem['ss'+k];mem['ss'+k]='1';return v}}
@@ -2266,7 +2292,7 @@ addEventListener('hashchange',route);
 
 /* ---------- Init ---------- */
 setStartPref(startPref(),true);
-const PIN_SCREEN={'S05-H-01':'#/studio/3d-studio','S05-H-02':'#/studio/3d-studio','S05-H-03':'#/studio/3d-studio','S02-D3-01':'#/assets/workspace','S00-1-01':'#/login','S00-H-01':'#/start','S00-H-03':'#/start','S00-H-04':'#/start','S00-H-05':'#/start','S00-H-06':'#/start','S00-H-07':'#/start','S00-H-08':'#/start','S90-T-01':'#/start','S01-D-01':'#/brief','S90-B-02':'#/ops/alarms','S90-Z-05':'#/ops/alarms','S90-B-01':'#/assets/workspace','S90-A4-01':'#/start','S02-C1-01':'#/assets/workspace','S02-C3-01':'#/assets/workspace','S02-D4-01':'#/assets/workspace','S02-D3-02':'#/assets/workspace','S02-E-01':'#/assets/workspace','S90-G-02':'#/assets/workspace','S90-D6-02':'#/assets/workspace','S90-G-01':'#/assets/workspace','S90-G-03':'#/assets/workspace','S90-G6-01':'#/assets/workspace','S90-G-04':'#/assets/workspace','S90-G-05':'#/assets/workspace','S02-E-02':'#/assets/workspace','S02-E-03':'#/assets/workspace','S02-P-01':'#/assets/workspace','S02-D3-03':'#/assets/workspace','S02-D5-01':'#/assets/workspace','S02-D5-02':'#/assets/workspace','S90-A2-02':'#/ops/alarms','S02-R-01':'#/assets/workspace','S02-R-02':'#/assets/workspace','S02-R-03':'#/assets/workspace','S02-R-04':'#/assets/workspace','S90-G-06':'#/assets/workspace','S90-D6-03':'#/assets/workspace','S90-G-07':'#/assets/workspace','S00-H-10':'#/start','S02-Z-01':'#/assets/workspace','S90-G-08':'#/assets/workspace'};
+const PIN_SCREEN={'S05-H-01':'#/studio/3d-studio','S05-H-02':'#/studio/3d-studio','S05-H-03':'#/studio/3d-studio','S02-D3-01':'#/assets/workspace','S00-1-01':'#/login','S00-H-01':'#/start','S00-H-03':'#/start','S00-H-04':'#/start','S00-H-05':'#/start','S00-H-06':'#/start','S00-H-07':'#/start','S00-H-08':'#/start','S90-T-01':'#/start','S01-D-01':'#/brief','S90-B-02':'#/ops/alarms','S90-Z-05':'#/ops/alarms','S90-B-01':'#/assets/workspace','S90-A4-01':'#/start','S02-C1-01':'#/assets/workspace','S02-C3-01':'#/assets/workspace','S02-D4-01':'#/assets/workspace','S02-D3-02':'#/assets/workspace','S02-E-01':'#/assets/workspace','S90-G-02':'#/assets/workspace','S90-D6-02':'#/assets/workspace','S90-G-01':'#/assets/workspace','S90-G-03':'#/assets/workspace','S90-G6-01':'#/assets/workspace','S90-G-04':'#/assets/workspace','S90-G-05':'#/assets/workspace','S02-E-02':'#/assets/workspace','S02-E-03':'#/assets/workspace','S02-P-01':'#/assets/workspace','S02-D3-03':'#/assets/workspace','S02-D5-01':'#/assets/workspace','S02-D5-02':'#/assets/workspace','S90-A2-02':'#/ops/alarms','S02-R-01':'#/assets/workspace','S02-R-02':'#/assets/workspace','S02-R-03':'#/assets/workspace','S02-R-04':'#/assets/workspace','S90-G-06':'#/assets/workspace','S90-D6-03':'#/assets/workspace','S90-G-07':'#/assets/workspace','S00-H-10':'#/start','S02-Z-01':'#/assets/workspace','S90-G-08':'#/assets/workspace','SPEC-02':'#/assets/workspace'};
 let deep=(location.hash.match(/[?&]pin=([\w-]+)/)||[])[1];
 const pm=location.hash.match(/^#pin-([\w-]+)$/);
 if(pm){deep=pm[1];const scr=PIN_SCREEN[deep]||'#/start';history.replaceState(null,'',scr==='#/login'?'#/start':scr);if(scr==='#/login')showLogin()}
