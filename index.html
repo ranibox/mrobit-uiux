@@ -439,7 +439,7 @@ body.dark .note .id,body.dark .cfg-badge{background:#2a2112;color:#ffb347;border
 .bbx-body{flex:1;overflow:auto;padding:16px 14px 20px;scroll-behavior:smooth}
 .bbx-hero{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:8px 2px 18px}
 .bbx-hero .hr{display:flex;align-items:center;gap:12px}
-.bbx-hero .bot{--s:40px}
+.bbx-hero .bot{--s:32px}
 .bbx-hero h3{font-size:20px;font-weight:800;line-height:28px;letter-spacing:-.2px}
 .bbx-hero h3 em{font-style:normal;background:var(--ai);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bbx-hero p{font-size:var(--fs-label);color:var(--text-2);line-height:20px}
@@ -517,11 +517,19 @@ body.dark .note .id,body.dark .cfg-badge{background:#2a2112;color:#ffb347;border
 .bbx-foot{font-size:10px;color:var(--text-3);text-align:center;margin-top:6px}
 /* orb in 3D */
 .aorb{position:absolute;right:20px;bottom:76px;z-index:6;cursor:pointer;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
-.aorb .bot{--s:50px}
-.aorb .say{position:absolute;right:56px;top:6px;white-space:nowrap;background:#fff;color:var(--text);font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px 10px 2px 10px;box-shadow:0 6px 18px rgba(15,23,42,.18);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.aorb .bot{--s:25px;animation:orbBob 3.2s ease-in-out infinite;transition:border-radius .28s cubic-bezier(.3,.7,.2,1),transform .28s cubic-bezier(.3,.7,.2,1)}
+@keyframes orbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.aorb::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:3px;margin-left:-7px;border-radius:50%;background:rgba(30,45,110,.22);animation:orbShadow 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes orbShadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.7);opacity:.5}}
+.aorb.saying:not(.nudge) .bot{animation:orbPinDrop .5s cubic-bezier(.3,.7,.2,1) both;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.aorb.saying:not(.nudge) .bot .eyes{transform:translate(-50%,-50%) rotate(45deg)}
+@keyframes orbPinDrop{0%{transform:rotate(-45deg) translate(4px,-4px) scale(.85)}60%{transform:rotate(-45deg) translate(-1px,1px) scale(1.06)}100%{transform:rotate(-45deg)}}
+.aorb.saying:not(.nudge)::after{animation:orbRipple 1s ease-out infinite;background:none;border:1.5px solid rgba(124,92,255,.7);height:6px;bottom:-9px}
+@keyframes orbRipple{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.aorb .say{position:absolute;right:32px;top:-6px;white-space:nowrap;background:#fff;color:var(--text);font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px 10px 2px 10px;box-shadow:0 6px 18px rgba(15,23,42,.18);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
 .aorb.saying .say{opacity:1;transform:none}
-.aorb.away .say{right:auto;left:-6px;top:-34px;border-radius:10px 10px 10px 2px}
-.aorb .tip{position:absolute;right:0;bottom:58px;white-space:nowrap;background:#1f2937;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.aorb.away .say{right:auto;left:-6px;top:-36px;border-radius:10px 10px 10px 2px}
+.aorb .tip{position:absolute;right:0;bottom:36px;white-space:nowrap;background:#1f2937;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
 .aorb:hover .tip{opacity:1}
 .aorb.away .tip{display:none}
 /* spatial callouts */
@@ -923,7 +931,7 @@ body.dark .rpath{background:#172130}body.dark .rpath .nd{background:#223047}body
 
 /* 오브 끌어다 묻기 (S90-D6-03) */
 .aorb{touch-action:none}.aorb.dragging{opacity:.35}
-.orb-ghost{position:fixed;z-index:9000;pointer-events:none;transform:translate(-50%,-50%)}.orb-ghost .bot{--s:46px;animation:none}
+.orb-ghost{position:fixed;z-index:9000;pointer-events:none;transform:translate(-50%,-50%)}.orb-ghost .bot{--s:30px;animation:none}
 .orb-ghost .lb{position:absolute;left:50%;top:34px;transform:translateX(-50%);white-space:nowrap;background:#1f2937;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .12s}.orb-ghost.on .lb{opacity:1}
 .orb-tgt{position:fixed;z-index:8999;pointer-events:none;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px dashed #7c5cff;background:rgba(124,92,255,.1);animation:orbTgt 1s ease-in-out infinite;display:none}.orb-tgt.on{display:block}
 @keyframes orbTgt{50%{transform:scale(1.15)}}
@@ -1893,7 +1901,7 @@ function linkTo(from,n,keep){const P=$('#aiPath'),E=$('#aiEnd');document.querySe
   P.setAttribute('d','M'+x1+','+y1+' C'+(x1-140)+','+y1+' '+(x2+140)+','+y2+' '+x2+','+y2);E.setAttribute('cx',x2);E.setAttribute('cy',y2);E.setAttribute('r',3.5)}
 function orbPoint(k){const o=$('#aorb'),cv=$('#c3d');if(!o||!cv||!k)return;const t=document.querySelector('.aic[data-n="'+k.n+'"]');if(!t)return;
   const cr=cv.getBoundingClientRect(),tr=t.getBoundingClientRect(),or=o.getBoundingClientRect();
-  const dx=(tr.left-58)-(or.left),dy=(tr.top-30)-(or.top);o.style.transform='translate('+Math.min(0,dx)+'px,'+Math.min(0,dy)+'px)';o.classList.add('away');
+  const dx=(tr.left-36)-(or.left),dy=(tr.top-14)-(or.top);o.style.transform='translate('+Math.min(0,dx)+'px,'+Math.min(0,dy)+'px)';o.classList.add('away');
   setTimeout(()=>{o.classList.add('saying')},650);setTimeout(()=>{o.classList.remove('saying');o.style.transform='';o.classList.remove('away')},3200)}
 function initBitbox(){
   $('#bbxBtn').onclick=()=>bbxToggle();$('#bbxClose').onclick=()=>bbxToggle(false);
