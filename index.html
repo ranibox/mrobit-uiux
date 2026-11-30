@@ -830,6 +830,93 @@ body.dark .kpis{background:rgba(255,255,255,.05)}
 .note dt{color:var(--text-3)}
 .anno-on main{margin-right:380px}
 .anno-on.bbx-open main{margin-right:0}.anno-on.bbx-open .bbx{margin-right:380px}
+
+/* ===== 관계 뷰 (S02-R) ===== */
+.rv-tool{gap:6px}.rv-tool .seg{display:inline-flex;background:#eef2f7;border-radius:7px;padding:2px}.rv-tool .seg button{white-space:nowrap;border:0;background:none;font:inherit;font-size:12px;padding:3px 8px;border-radius:5px;color:var(--text-2);cursor:pointer}.rv-tool .seg button.on{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.rv-tool .sp{flex:1}.rv-tool .rvb{border:1px solid var(--line);background:var(--surface);color:var(--text-2);font:inherit;font-size:12px;font-weight:600;height:24px;padding:0 9px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rv-tool .rvb:hover{border-color:var(--accent);color:var(--accent)}.rv-tool .rvb.imp.on{background:#fff4e5;border-color:#ff9900;color:#a85f00}
+.rv{flex:1;position:relative;min-height:0;overflow:hidden;background:linear-gradient(#fff,#f7f9fc)}
+.rv>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.rv .re path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,stroke .25s}
+.rv .re .hit{stroke:transparent;stroke-width:12;cursor:pointer}
+.rv .re.flow .ln{stroke:#4370ff;stroke-width:4}
+.rv .re.sw .ln{stroke:#9aa6b8;stroke-width:3}
+.rv .re.standby .ln{stroke:#4370ff;stroke-width:2;stroke-dasharray:6 5}
+.rv .re.measure .ln,.rv .re.control .ln{stroke:#6b7280;stroke-width:1.6;stroke-dasharray:2 4}
+.rv .re.ai .ln{stroke:#7c5cff;stroke-width:2;stroke-dasharray:5 4}
+.rv .re:hover .ln,.rv .re.on .ln{filter:drop-shadow(0 0 3px rgba(67,112,255,.45))}
+.rv.dimmed .re:not(.near) .ln{opacity:.22}.rv.dimmed .rn:not(.near){opacity:.3}
+.rv .rn{cursor:pointer;transition:opacity .25s}
+.rv .rn circle.o{fill:#fff;stroke:#4370ff;stroke-width:2.5}
+.rv .rn.sw circle.o{stroke:#9aa6b8}
+.rv .rn.virt rect{fill:#eef2f7;stroke:#9aa6b8;stroke-width:1.5}
+.rv .rn text{font-size:12px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.rv .rn text.t2{font-size:11px;font-weight:500;fill:var(--text-3)}
+.rv .rn.virt text{fill:var(--text-2);font-weight:500}
+.rv .rn:hover circle.o{stroke-width:3.5}
+.rv .rn.sel circle.o{fill:#4370ff;stroke:#4370ff}.rv .rn.sel .halo{fill:rgba(67,112,255,.16);animation:rvHalo 2.2s ease-in-out infinite}
+.rv .rn.sel text{fill:#2747c9;font-weight:700}
+@keyframes rvHalo{50%{transform:scale(1.25);opacity:.55}}.rv .rn .halo{transform-box:fill-box;transform-origin:center}
+.rv .vb{font-size:11px;font-weight:600;fill:var(--text-2)}.rv .vbg{fill:#fff;stroke:var(--line-soft)}
+.rv .re.ai .vb{fill:#5b4bd6}
+/* 영향 보기 */
+.rv.impact .re .ln{opacity:.25}.rv.impact .rn{opacity:.4}
+.rv.impact .re.hitx .ln{opacity:1;stroke:#ff9900;stroke-dasharray:7 6;animation:rvFlow .9s linear infinite}
+.rv.impact .rn.hitx,.rv.impact .rn.src{opacity:1}
+.rv.impact .rn.hitx circle.o{stroke:#ff9900;fill:#fff4e5;animation:rvPop .5s var(--ease,ease) backwards;animation-delay:var(--d)}
+.rv.impact .rn.src circle.o{fill:#ff9900;stroke:#ff9900}
+.rv.impact .rn.hitx .fx{opacity:1}
+.rv .rn .fx{opacity:0;transition:opacity .3s}.rv .rn .fx rect{fill:#fff4e5;stroke:#ffcc80}.rv .rn .fx text{font-size:11px;font-weight:700;fill:#8a4d00;stroke:none}
+@keyframes rvFlow{to{stroke-dashoffset:-26}}@keyframes rvPop{from{transform:scale(.4)}}
+.rv .rn circle.o{transform-box:fill-box;transform-origin:center}
+.rv-legend{position:absolute;left:10px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--text-2);background:rgba(255,255,255,.88);padding:5px 9px;border-radius:7px;max-width:calc(100% - 20px)}
+.rv-legend span{display:inline-flex;align-items:center;gap:5px}.rv-legend svg{flex:0 0 auto}
+.rv-sum{position:absolute;left:10px;right:10px;top:8px;display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #ffcc80;border-radius:9px;padding:8px 10px;box-shadow:0 6px 18px rgba(15,23,42,.10);font-size:12px;color:var(--text-2);animation:rvIn .3s ease}
+.rv-sum.show{display:flex}.rv-sum b{color:var(--text);font-size:13px}.rv-sum .k{font-size:16px;font-weight:800;color:#a85f00;margin-right:2px}
+.rv-sum .acts{margin-left:auto;display:flex;gap:6px}.rv-sum button{border:1px solid var(--line);background:#fff;font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--text)}
+.rv-sum button.ai{border:0;color:#fff;background:var(--ai)}
+@keyframes rvIn{from{opacity:0;transform:translateY(-4px)}}
+.rv-card{position:absolute;z-index:5;width:268px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.18);padding:12px;font-size:12px;color:var(--text-2);display:none;animation:rvIn .2s ease}
+.rv-card.show{display:block}.rv-card .hd{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text)}.rv-card .hd .ar{color:var(--text-3);font-weight:500}
+.rv-card .x{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--text-3);padding:2px}
+.rv-card .vbx{margin:8px 0;padding:7px 9px;border-radius:7px;background:#f3f6fb;color:var(--text);font-weight:600}
+.rv-card dl{display:grid;grid-template-columns:52px 1fr;gap:5px 8px;margin:0}.rv-card dt{color:var(--text-3)}.rv-card dd{margin:0;color:var(--text)}
+.rv-card .stt{display:inline-flex;align-items:center;gap:5px;font-weight:700}.rv-card .stt i{width:7px;height:7px;border-radius:50%;background:#44cc16}.rv-card .stt.ai i{background:none;border:2px solid #7c5cff;width:5px;height:5px}
+.rv-card .stt.ai{color:#5b4bd6}.rv-card .bar{height:4px;border-radius:2px;background:#eceffd;margin-top:4px;overflow:hidden}.rv-card .bar i{display:block;height:100%;background:var(--ai)}
+.rv-card .btns{display:flex;gap:6px;margin-top:10px}.rv-card .btns button{flex:1;border:1px solid var(--line);background:#fff;font:inherit;font-size:12px;font-weight:600;padding:5px;border-radius:6px;cursor:pointer;color:var(--text)}.rv-card .btns button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.rv-tip{position:absolute;z-index:4;pointer-events:none;background:#1f2937;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s}.rv-tip.show{opacity:1}
+.dwg .sym.rvh .sh{stroke:#4370ff;stroke-dasharray:3 2;stroke-width:1.8px}
+.dwg .sym.imp .sh{stroke:#ff9900;stroke-width:2px;fill:rgba(255,153,0,.12)}
+body.dark .rv{background:linear-gradient(#141d2a,#111926)}body.dark .rv .rn circle.o,body.dark .rv .vbg{fill:#172130}body.dark .rv .rn text{stroke:#141d2a}body.dark .rv-legend{background:rgba(23,33,48,.9)}body.dark .rv-card,body.dark .rv-sum,body.dark .rv-sum button:not(.ai),body.dark .rv-card .btns button:not(.pri){background:#172130}body.dark .rv-card .vbx{background:#223047}body.dark .rv-tool .seg{background:#223047}body.dark .rv-tool .seg button.on{background:#172130}
+/* 인스펙터 관계 (S02-R-04) */
+.insp{display:flex;flex-direction:column;gap:14px;padding:2px 2px 16px}
+.insp .ih b{display:block;font-size:17px}.insp .ih small{display:block;font-size:12px;color:var(--text-3);margin-top:2px}
+.insp .ist{display:flex;gap:6px;margin-top:8px}.insp .ist span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#eef2f7;color:var(--text-2)}.insp .ist span.w{background:#fff4e5;color:#a85f00}
+.insp h5{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;padding-bottom:5px;border-bottom:1px solid var(--line-soft)}
+.insp h5 .n{font-size:11px;color:var(--accent)}.insp h5 button{margin-left:auto;border:0;background:none;color:var(--accent);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}
+.insp dl{display:grid;grid-template-columns:72px 1fr;gap:5px 8px;margin:0;font-size:12px}.insp dt{color:var(--text-3)}.insp dd{margin:0;color:var(--text)}
+.insp .rg{font-size:11px;font-weight:700;color:var(--text-3);margin:8px 0 3px}
+.insp .rrow{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:6px 6px;border-radius:6px;font:inherit;font-size:12px;text-align:left;cursor:pointer;color:var(--text)}
+.insp .rrow:hover{background:var(--accent-soft)}.insp .rrow .vb{color:var(--text-3);flex:0 0 auto}.insp .rrow b{margin-left:auto;font-weight:700}
+.pv{width:7px;height:7px;border-radius:50%;background:#44cc16;flex:0 0 7px}.pv.ai{background:none;border:2px solid #7c5cff;width:4px;height:4px;flex-basis:7px}
+.insp .lg{display:flex;gap:12px;font-size:11px;color:var(--text-3);margin-top:6px}.insp .lg span{display:inline-flex;align-items:center;gap:5px}
+.insp .ai-row{display:flex;gap:6px;align-items:center;margin-top:6px;padding:7px 8px;border-radius:7px;background:#f4f2ff;font-size:12px;color:#4b3fb8}
+.insp .ai-row button{margin-left:auto;border:0;background:none;color:#5b4bd6;font:inherit;font-weight:700;cursor:pointer}
+body.dark .insp .ai-row{background:#262a55;color:#c9c2ff}
+/* BITBOX 관계 경로 (S90-G-06) */
+.rpath{margin-top:10px;border:1px solid var(--line-soft);border-radius:10px;padding:10px;background:#fbfcff}
+.rpath .hd{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px}.rpath .hd small{font-weight:500;color:var(--text-3)}
+.rpath .ln{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:12px;margin:5px 0}
+.rpath .nd{padding:3px 8px;border-radius:6px;background:#eef2f7;font-weight:700;color:var(--text);cursor:pointer}.rpath .nd.s{background:#ff9900;color:#fff}.rpath .nd.h{background:#fff4e5;color:#8a4d00}
+.rpath .nd small{font-weight:600;margin-left:4px}.rpath .ar{color:var(--text-3);font-size:11px;display:inline-flex;align-items:center;gap:2px}.rpath .ar.d{letter-spacing:1px}
+.rpath .go{margin-top:8px;width:100%;border:1px solid var(--line);background:#fff;font:inherit;font-size:12px;font-weight:700;padding:6px;border-radius:7px;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;gap:5px}
+.rpath .go:hover{border-color:var(--accent)}
+body.dark .rpath{background:#172130}body.dark .rpath .nd{background:#223047}body.dark .rpath .go{background:#172130}
+/* 오브 살핌 (S90-D6-03) */
+.aorb.nudge .say{white-space:normal;width:214px;right:58px;top:-4px;pointer-events:auto;cursor:pointer;font-weight:600;line-height:1.45;border:1px solid #ffcc80}
+.aorb.nudge .say b{display:block;color:#a85f00;font-size:11px;margin-bottom:2px}
+.aorb.nudge .say u{text-decoration:none;color:var(--accent);font-weight:700}
+.aorb.nudge .tip{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -914,6 +1001,12 @@ const NOTES={
  'S90-A2-01':{t:'Live Brief 위치: 로고 옆 → 메인 메뉴 첫 항목',ch:'로고 옆 강조 버튼(홈처럼 보임)을 메인 메뉴 첫 항목으로 이동. 앞에 상태 점 표시.',mo:'점은 정적. 정상 #44cc16 / 주의 발생 시 #ff9900로 색만 바뀜(루프 애니메이션 없음).',em:'L0 — 상태만 조용히 알림',dev:'점 색은 Live Brief의 주의 건수 > 0 여부로 결정. 메뉴 우측 하단 3px 액센트 바로 현재 섹션 표시.'},
  'S02-C1-01':{t:'탐색 패널 범위 선택',ch:'드롭다운 순서를 태그 → 3D → 도면 → 문서 → 위치 → 내 폴더로 변경. 태그가 기본이자 첫 항목. 선택 항목은 블루 배경 + 체크.',mo:'열기/닫기 즉시(L0), 화살표 180° 회전 120ms.',em:'L0',dev:'기본 범위 = 태그. 마지막 선택 범위는 사용자별로 기억.'},
  'S02-C3-01':{t:'태그 트리 — 연결 자료 펼치기',ch:'태그 앞 # 표시 삭제. 태그를 펼치면 그 태그의 3D 객체·문서·도면 목록이 나온다(3D 객체 클릭 시 3D 줌인). 카테고리는 작은 회색 라벨(폴더 아이콘 + 이름 + 건수 배지), 파일은 아이콘 + 파일명(13px Medium) 한 줄, 긴 이름은 말줄임. 세로 가이드 라인 1개로 계층 표시. 파일 클릭 시 해당 뷰어(P&ID·문서)가 열리며 닫혀 있던 패널은 자동으로 다시 열림.',mo:'펼침 화살표 90° 회전 120ms.',em:'L0',dev:'태그-문서/도면 매핑 API 사용(현재 사이트 구현). 연결 자료가 없으면 "연결된 자료 없음" 표시.'},
+ 'S02-R-01':{t:'관계 뷰 (그래프 뷰어) — 계통 노선도 · 선택 중심',ch:'비어 있던 그래프 뷰어를 온톨로지 관계 화면으로. [계통 노선도] = 지하철 노선도처럼 위치는 버리고 연결만 그린 CCW 계통 전체(흐름 굵은 블루, 해수 회색, 예비 점선, 계측·제어 점선, AI 추론 보라 점선). [선택 중심] = 선택 설비 기준 1·2단계 이웃을 방사형으로, 선 위에 관계 동사(「냉각수를 보냄」 「예비로 대기」)를 표시. 노드 hover → 연결된 것만 남기고 흐리게 + 도면 기호 점선 강조, 클릭 → 3D·도면·BITBOX 맥락 동시 선택. 패널이 좁으면 주요 설비만 라벨. [⤢] = 3D 옆에 넓게(되돌리기 가능).',mo:'모드 전환 즉시 재배치, 선택 노드 halo 2.2초 호흡. hover 흐림 250ms.',em:'L1 — 「연결」이 눈에 보이는 첫 화면',dev:'데이터 = BITHUB 온톨로지 Layer의 노드·관계(유형·방향·출처·검증 상태). 노선도 좌표는 계통별 스키매틱 좌표를 별도 보관(도면 좌표 아님). 선택 중심은 클라이언트 방사형 배치. 시안의 RN/RE 배열이 응답 형식 예시.'},
+ 'S02-R-02':{t:'관계 카드 — 출처 · 검증 상태',ch:'선(관계)을 누르면 카드: 「A는 B에 ○○」 문장, 유형, 출처(도면 자동 추출 / 운전 로직 문서 / BITBOX 추론), 상태. 확인된 관계 = 초록 점 + 확인자·일자. AI 추론 관계 = 보라 링 + 신뢰도 막대 + 「담당자 확인 전까지 답변 근거로 쓰지 않음」, 버튼 [관계 확인] [수정 요청]. 확인하면 실선/일반 관계로 바뀜.',mo:'카드 200ms 등장, 확인 시 선 스타일 즉시 전환.',em:'L1 — 「AI가 만든 연결도 사람이 확인한다」는 신뢰',dev:'관계 메타에 source, confidence, verified_by, verified_at 필드 필요. 수정 요청은 토폴로지 편집 UI(솔루션팀 개발 중) 대기열로 연결.'},
+ 'S02-R-03':{t:'영향 보기 — 멈추면 어디까지?',ch:'선택 설비를 시작점으로 하류 흐름 + 예비·계측 관계를 따라 영향 경로를 주황 흐르는 점선으로 순차 표시. 설비마다 영향 한 줄(「유량 −50%」 「자동 기동 · 약 30초」). 상단 요약: n곳 영향 · 계통 정지 여부 + [BITBOX 설명] [Live Brief에 추가]. 도면 기호도 같은 설비 주황 강조.',mo:'단계마다 0.32초 지연으로 퍼지는 연출, 점선 흐름 0.9초 루프.',em:'L2 — 연결 → 예측이 한 장면에',dev:'영향 범위 = 온톨로지 Layer 영향 분석 API(현재 MOCK). 영향 문구는 운전 로직·운전 데이터 결합 결과. API 없으면 「하류 n단계」만 표시.'},
+ 'S02-R-04':{t:'인스펙터 — 관계 목록',ch:'설비를 선택하면 인스펙터에 이름·상태·속성 + 관계를 [받는 곳 · 상류] [보내는 곳 · 하류] [예비 · 계측 · 제어]로 묶어 표시. 각 줄 = 검증 점 + 관계 동사 + 대상. 대상 클릭 → 그 설비로 이동. AI 추론 관계가 있으면 「확인 필요 n건 · 검토」. [관계 뷰에서 보기 →].',mo:'선택 바뀌면 내용만 교체.',em:'L0',dev:'좌측 레일 인스펙터 모드. 관계 데이터는 관계 뷰와 같은 API.'},
+ 'S90-G-06':{t:'BITBOX 답변 속 관계 경로',ch:'영향·연결 질문의 답에는 「관계 경로」 카드를 붙인다: 시작 설비(주황) → 경유 → 영향 설비(옅은 주황 + 영향 한 줄), 예비·제어 관계는 점선 화살표. 설비 칩 클릭 → 선택, [관계 뷰에서 영향 범위 보기] → 그래프 뷰어를 3D 옆에 넓게 열고 영향 보기 실행. 맥락 칩 참조 소스에 「관계」 추가.',mo:'카드는 답변 스트리밍 직후 등장.',em:'L1',dev:'BITBOX 응답에 path 배열(노드·관계 id) 포함. 문장 답변과 같은 근거를 그래프로 다시 보여주는 것.'},
+ 'S90-D6-03':{t:'캐릭터(오브) 역할 정의 — 안내 · 지목 · 살핌',ch:'① 안내: 패널 안에서 대화(질문 받기·답하기). ② 지목: 답의 근거가 공간에 있으면 3D로 날아가 「여기예요」. ③ 살핌(신규): 사용자가 고른 설비에 이상 신호가 있으면 먼저 한 줄로 알림(「CCWP A · 진동 7.1 mm/s, 평소보다 높아요. 원인 후보를 볼까요?」) → 누르면 바로 질문. 하지 않는 것: 상시 장식 움직임, 알람 대체(알람은 알람 시스템), 판단 대행, 화면 가림, 작업 중 끼어들기. 위치는 3D 뷰어 우하단 1개, 헤더 버튼·패널 헤더와 상태 공유.',mo:'살핌은 선택 1.4초 후, 7초 뒤 자동 사라짐, 같은 설비 세션당 1회. 패널이 열려 있으면 오브 대신 패널에서.',em:'L2 — 도구가 아니라 옆에서 같이 보는 동료',dev:'살핌 조건 = 선택 설비의 최근 이상 신호(운전 데이터 임계·추세). 빈도 제한 필수(설비·사용자 단위). 이름(웸빗 펫 등)은 미정.'},
  'S90-G-02':{t:'BITBOX 패널 — 맥락 중심 구조',ch:'헤더: 캐릭터(오브) + BITBOX AI + 연결 상태 점. API 배지·온톨로지 문구 등 기술 정보는 숨기고, 상단에 [맥락 칩](선택 설비명 · 태그 · 참조 소스 3D/도면/문서/운전) 1줄. 첫 화면은 인사 + 선택 설비 기준 추천 질문 3개(5개 → 3개). 폭 400px, 워크스페이스를 밀어내며 열림(가리지 않음).',mo:'패널 열림 280ms, 추천 카드 hover 1px 상승.',em:'L1',dev:'헤더 BITBOX 버튼 · 3D 오브 · Ctrl+J로 열기. 연결 실패 시 상태 점 주황 + \"AI 서버 연결 필요\" 한 줄(설정화면 링크는 관리자에게만).'},
  'S90-D6-02':{t:'BITBOX 오브(웸빗 펫) — 상태 표현',ch:'기존 구 캐릭터에 눈을 살려 5가지 상태: 대기(4초 주기 약한 호흡 + 가끔 눈 깜빡임) / 듣기(링 확산) / 생각 중(블루→보라 링 회전 + 눈이 좌우로) / 답변 중(보라 글로우 맥박) / 경보(주황 링). 답이 공간 근거를 가지면 오브가 해당 말풍선 옆으로 날아가 \"여기예요\" 후 복귀. 헤더·패널·3D 오브가 같은 상태를 공유.',mo:'이동 700ms cubic-bezier(.3,.7,.2,1), 말풍선 2.5초. OS 동작 줄이기 시 모든 루프 정지.',em:'L2',dev:'CSS만으로 구현(이미지 불필요), 크기는 --s 변수 하나. 기존 \"드래그해 객체에 놓으면 그 객체를 질문\" 기능 유지.'},
  'S90-G-01':{t:'공간 답변 — 3D·도면 위 말풍선',ch:'답변에 위치 근거가 있으면 채팅창 밖, 실제 설비 위에 번호 말풍선(설비명 · 핵심 수치 · 한 줄 해석)을 띄운다. 수치 경고는 주황. 동시에 도면 기호도 보라 맥박 강조, 첫 번째 근거로 3D 줌인. 패널에 \"근거 위치 n곳 표시 · 지우기\". 3D가 없는 화면이면 [3D에서 보기]로 이동.',mo:'말풍선 순차 등장 120ms 간격, 앵커 점 맥박 1.6초.',em:'L2',dev:'말풍선 좌표 = 태그 3D 바운딩 박스 상단 → 화면 투영, 매 프레임 갱신(DOM 오버레이, 3D 재렌더 없음). 화면 밖이면 숨김.'},
@@ -1066,7 +1159,7 @@ function renderLnav(){
     body.querySelectorAll('.xt-file').forEach(f=>f.onclick=()=>{body.querySelectorAll('.xt-file').forEach(x=>x.classList.toggle('sel',x===f));const k=f.dataset.kind;if(k==='3d'){wsOpenPane('3d');selectTag(f.dataset.tag,'tree');return}wsOpenPane(k);if(k==='pid'){selectTag(f.dataset.tag,'tree')}toast((k==='pid'?'P&ID 뷰어':'문서 뷰어')+'에 「'+f.textContent+'」를 열었어요.')});
   }else if(state.railMode==='insp'){
     title.textContent='인스펙터 패널';
-    body.innerHTML='<div class="empty" style="padding:40px 8px"><div class="ic">'+ic.insp+'</div><b style="font-size:15px">선택한 객체가 없어요</b><p>3D나 도면에서 설비를 선택하면 속성이 여기에 표시돼요.</p></div>';
+    body.innerHTML=SELTAG&&XTAGS.some(x=>x[0]===SELTAG)?inspHTML(SELTAG):'<div class="empty" style="padding:40px 8px"><div class="ic">'+ic.insp+'</div><b style="font-size:15px">선택한 객체가 없어요</b><p>3D나 도면에서 설비를 선택하면 속성과 관계가 여기에 표시돼요.</p></div>';if(SELTAG)bindInsp(body);
   }else if(state.railMode==='toc'){
     title.textContent='Live Brief 목차';
     body.innerHTML='<div class="toc">'+TOC.map((t,i)=>'<a href="#/brief" class="'+(i===0?'cur':'')+'"><span class="n">'+t[0]+'</span>'+t[1]+(t[2]?'<span class="cnt">'+t[2]+'</span>':'')+'</a>').join('')+'</div>';
@@ -1118,9 +1211,9 @@ V.brief=()=>`<div class="lb"><button class="btn disp-btn" id="dispBtn" data-pin=
  <div class="dec"><div class="card"><span class="k">1 · 자재 확인</span><b>CCWP A 베어링 세트 보충</b><p>WO-26-0018 점검에 필요한 베어링 세트는 총 1개 중 1개 예약으로 가용 0개입니다.</p></div><div class="card"><span class="k">2 · 기동 확인</span><b>CCWP B 보호계전기 트립 확인</b><p>TM-26-0049 기동 요청 이후 보호계전기 트립과 운전 피드백 미확인이 기록됐습니다.</p></div><div class="card"><span class="k">3 · 납기 판단</span><b>헤드탱크 통기관 부품 확보</b><p>WO-26-0021 통기관 밸브 점검용 시트 키트 현재고 0개. 발주 예상일과 작업 범위를 확인합니다.</p></div></div></div>`;
 const paneHd=(k,t)=>`<div class="pane-hd"><span class="pi">${svgI(PI[k],15)}</span>${t}<button class="x" data-close="${k}" title="패널 닫기" aria-label="${t} 닫기">${svgI('<path d="M6 6l12 12M18 6L6 18"/>',14)}</button></div>`;
 const miniEmpty=(k,b,t)=>`<div class="mini-empty"><span class="mi">${svgI(PI[k],22)}</span><b>${b}</b><span>${t}</span></div>`;
-V.workspace=()=>`<div class="ws lay-mix" id="ws"><div class="pane" data-pane="3d">${paneHd('3d','3D 뷰어')}<div class="vtb"><div class="tg"><div class="tgb"><button class="tb" title="선택 객체 보기" aria-label="선택 객체 보기" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><span class="cnt0">0</span></div><span>선택 객체 보기</span></div><div class="tg"><div class="tgb"><button class="tb" title="확대" aria-label="확대" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-3.5-3.5"/></svg></button><button class="tb" title="축소" aria-label="축소" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-3.5-3.5"/></svg></button><button class="tb" title="초기 카메라 시점" aria-label="초기 카메라 시점" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button class="tb" title="선택 객체로 이동" aria-label="선택 객체로 이동" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><span>카메라</span></div><div class="tg"><div class="tgb"><button class="tb on" title="궤도 회전" aria-label="궤도 회전" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4 12a8 4 0 0 0 16 0a8 4 0 0 0-16 0"/></svg></button><button class="tb" title="걷기" aria-label="걷기" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 2v4M7 12l3-4 4 1 3 3"/></svg></button><button class="tb" title="핫스팟 이동" aria-label="핫스팟 이동" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></button></div><span>이동 방식</span></div><div class="tg hl" data-pin="S02-D3-01"><div class="tgb"><button class="tb" title="자동 회전" aria-label="자동 회전" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="tb on" title="그리드 / 현장 기준" aria-label="그리드 / 현장 기준" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button><button class="tb on" title="깊이 안개" aria-label="깊이 안개" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12a4 4 0 0 0 0-8"/><path d="M3 14h18M5 19h14"/></svg></button><button class="tb" title="와이어프레임" aria-label="와이어프레임" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></button><span class="tbwrap"><button class="tb" title="배경" aria-label="배경" id="bgBtn" aria-haspopup="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 14l5-4 4 3 3-2 6 5"/><circle cx="16" cy="8" r="1.5"/></svg></button><div class="bgpop" id="bgpop"><div class="bp-hd"><b>배경</b><span id="roleTag" class="roletag"></span></div><div class="bp-list" id="bgsel"></div><p class="bp-ft" id="bgnote"></p></div></span></div><span>표시 설정</span></div><div class="tg" data-pin="S02-D3-02"><div class="tgb"><button class="tb" id="mmBtn" title="미니맵 보기/숨기기" aria-label="미니맵 보기/숨기기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><circle cx="12" cy="11" r="2" fill="currentColor"/></svg></button><button class="tb" id="vnBtn" title="뷰 내비게이터 보기/숨기기" aria-label="뷰 내비게이터 보기/숨기기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7l5 2.8v5.4L12 18l-5-2.8V9.8z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><span>탐색 도구</span></div><div class="tg"><div class="tgb"><button class="tb" title="클리핑" aria-label="클리핑" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12a3 3 0 0 0 3 3h12"/><path d="M3 6h12a3 3 0 0 1 3 3v12"/></svg></button><button class="tb" title="거리 측정" aria-label="거리 측정" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button><button class="tb" title="3D 노트" aria-label="3D 노트" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/></svg></button></div><span>클리핑 · 노트</span></div><div class="tg"><div class="tgb"><button class="tb" title="레이어 트리" aria-label="레이어 트리" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button></div><span>레이어 트리</span></div><div class="tg"><div class="tgb"><button class="tb" title="성능 모니터" aria-label="성능 모니터" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></button></div><span>성능 모니터</span></div><button class="tb collapse" title="접기">⌃</button></div><div class="ptool p3"><span class="dn">${svgI(PI['3d'],13)}CCW_SYSTEM_3D · 폐회로 냉각수 계통 3D 모델</span><span class="solo-tip"><button id="solo3Btn" title="3D를 단독으로 보면 렌즈가 넓게 보여요">⤢ 단독 보기</button></span><label class="lens-sw" id="lens3Sw" data-pin="S02-E-02" title="3D에서 영역을 드래그하면 그 태그의 도면을 띄워요">도면 렌즈<span class="sw"></span></label><button class="tb" id="lens3Cfg" title="렌즈 설정">${svgI(LENS_GEAR,14)}</button></div><div class="canvas" id="c3d" style="background-image:url(${IMG3D})"><div class="navstack" id="navstack" data-pin="S02-D3-03"><div class="vnav" id="vnav" data-pin="S02-D4-01">${vnavHTML()}</div><div class="mmap" id="mmap" title="클릭한 위치로 시점 이동"><button class="mm-x" id="mmX" title="미니맵 닫기" aria-label="미니맵 닫기">${svgI('<path d="M6 6l12 12M18 6L6 18"/>',11)}</button><svg id="mmSvg" viewBox="0 0 176 116"></svg></div></div><div class="aicall" id="aiCalls" data-pin="S90-G-01"></div><div class="aorb" id="aorb" data-pin="S90-D6-02"><span class="say" id="aorbSay">여기예요</span><span class="tip">BITBOX에게 물어보기</span><span class="bot" id="aorbBot"><span class="eyes"><i></i><i></i></span></span></div><div class="lasso" id="lasso3"></div><span class="hint" id="hint3">Ctrl+클릭 다중 선택 · Shift+드래그 영역 선택</span></div></div>
+V.workspace=()=>`<div class="ws lay-mix" id="ws"><div class="pane" data-pane="3d">${paneHd('3d','3D 뷰어')}<div class="vtb"><div class="tg"><div class="tgb"><button class="tb" title="선택 객체 보기" aria-label="선택 객체 보기" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><span class="cnt0">0</span></div><span>선택 객체 보기</span></div><div class="tg"><div class="tgb"><button class="tb" title="확대" aria-label="확대" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-3.5-3.5"/></svg></button><button class="tb" title="축소" aria-label="축소" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-3.5-3.5"/></svg></button><button class="tb" title="초기 카메라 시점" aria-label="초기 카메라 시점" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button class="tb" title="선택 객체로 이동" aria-label="선택 객체로 이동" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><span>카메라</span></div><div class="tg"><div class="tgb"><button class="tb on" title="궤도 회전" aria-label="궤도 회전" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4 12a8 4 0 0 0 16 0a8 4 0 0 0-16 0"/></svg></button><button class="tb" title="걷기" aria-label="걷기" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 2v4M7 12l3-4 4 1 3 3"/></svg></button><button class="tb" title="핫스팟 이동" aria-label="핫스팟 이동" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></button></div><span>이동 방식</span></div><div class="tg hl" data-pin="S02-D3-01"><div class="tgb"><button class="tb" title="자동 회전" aria-label="자동 회전" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="tb on" title="그리드 / 현장 기준" aria-label="그리드 / 현장 기준" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button><button class="tb on" title="깊이 안개" aria-label="깊이 안개" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12a4 4 0 0 0 0-8"/><path d="M3 14h18M5 19h14"/></svg></button><button class="tb" title="와이어프레임" aria-label="와이어프레임" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></button><span class="tbwrap"><button class="tb" title="배경" aria-label="배경" id="bgBtn" aria-haspopup="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 14l5-4 4 3 3-2 6 5"/><circle cx="16" cy="8" r="1.5"/></svg></button><div class="bgpop" id="bgpop"><div class="bp-hd"><b>배경</b><span id="roleTag" class="roletag"></span></div><div class="bp-list" id="bgsel"></div><p class="bp-ft" id="bgnote"></p></div></span></div><span>표시 설정</span></div><div class="tg" data-pin="S02-D3-02"><div class="tgb"><button class="tb" id="mmBtn" title="미니맵 보기/숨기기" aria-label="미니맵 보기/숨기기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><circle cx="12" cy="11" r="2" fill="currentColor"/></svg></button><button class="tb" id="vnBtn" title="뷰 내비게이터 보기/숨기기" aria-label="뷰 내비게이터 보기/숨기기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7l5 2.8v5.4L12 18l-5-2.8V9.8z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div><span>탐색 도구</span></div><div class="tg"><div class="tgb"><button class="tb" title="클리핑" aria-label="클리핑" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12a3 3 0 0 0 3 3h12"/><path d="M3 6h12a3 3 0 0 1 3 3v12"/></svg></button><button class="tb" title="거리 측정" aria-label="거리 측정" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button><button class="tb" title="3D 노트" aria-label="3D 노트" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/></svg></button></div><span>클리핑 · 노트</span></div><div class="tg"><div class="tgb"><button class="tb" title="레이어 트리" aria-label="레이어 트리" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button></div><span>레이어 트리</span></div><div class="tg"><div class="tgb"><button class="tb" title="성능 모니터" aria-label="성능 모니터" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></button></div><span>성능 모니터</span></div><button class="tb collapse" title="접기">⌃</button></div><div class="ptool p3"><span class="dn">${svgI(PI['3d'],13)}CCW_SYSTEM_3D · 폐회로 냉각수 계통 3D 모델</span><span class="solo-tip"><button id="solo3Btn" title="3D를 단독으로 보면 렌즈가 넓게 보여요">⤢ 단독 보기</button></span><label class="lens-sw" id="lens3Sw" data-pin="S02-E-02" title="3D에서 영역을 드래그하면 그 태그의 도면을 띄워요">도면 렌즈<span class="sw"></span></label><button class="tb" id="lens3Cfg" title="렌즈 설정">${svgI(LENS_GEAR,14)}</button></div><div class="canvas" id="c3d" style="background-image:url(${IMG3D})"><div class="navstack" id="navstack" data-pin="S02-D3-03"><div class="vnav" id="vnav" data-pin="S02-D4-01">${vnavHTML()}</div><div class="mmap" id="mmap" title="클릭한 위치로 시점 이동"><button class="mm-x" id="mmX" title="미니맵 닫기" aria-label="미니맵 닫기">${svgI('<path d="M6 6l12 12M18 6L6 18"/>',11)}</button><svg id="mmSvg" viewBox="0 0 176 116"></svg></div></div><div class="aicall" id="aiCalls" data-pin="S90-G-01"></div><div class="aorb" id="aorb" data-pin="S90-D6-02"><span class="say" id="aorbSay" data-pin="S90-D6-03">여기예요</span><span class="tip">BITBOX에게 물어보기</span><span class="bot" id="aorbBot"><span class="eyes"><i></i><i></i></span></span></div><div class="lasso" id="lasso3"></div><span class="hint" id="hint3">Ctrl+클릭 다중 선택 · Shift+드래그 영역 선택</span></div></div>
  <div class="pane" data-pane="pid">${paneHd('pid','P&ID 뷰어')}<div class="ptool"><span class="dn">${svgI(PI.pid,13)}9-36610-LM-105-901 · 폐회로 냉각수 계통</span><span class="solo-tip" id="soloTip"><button id="soloBtn" title="도면을 단독으로 보면 렌즈가 넓게 보여요">⤢ 단독 보기</button></span><label class="lens-sw" id="lensSw" data-pin="S02-E-01" title="도면에서 영역을 드래그하면 그 부분을 3D로 띄워요">3D 렌즈<span class="sw" id="lensSwI"></span></label><span class="tbwrap"><button class="tb" id="lensCfgBtn" title="렌즈 설정">${svgI(LENS_GEAR,14)}</button><div class="lens-cfg" id="lensCfg"><b>렌즈 설정 <small style="font-weight:500;color:var(--text-3)">· 3D 렌즈·도면 렌즈 공통</small></b><div class="lc-row"><span>선택 밖 항목</span><div class="seg" data-k="dim"><button data-v="ghost">반투명</button><button data-v="hide">숨김</button></div></div><div class="lc-row"><span>렌즈 크기</span><div class="seg" data-k="size"><button data-v="s">작게</button><button data-v="m">보통</button><button data-v="l">크게</button></div></div><div class="lc-row"><span>자동 회전</span><div class="seg" data-k="spin"><button data-v="on">켜기</button><button data-v="off">끄기</button></div></div><p>렌즈를 켠 뒤 드래그하면 그 영역의 태그 기준으로 도면→3D(3D 렌즈) 또는 3D→도면(도면 렌즈)을 띄워요. P&amp;ID는 논리 구조라 도면에서 붙어 있어도 현장에서는 떨어져 있을 수 있어요.</p></div></span></div><div class="dwg" id="dwg" data-pin="S02-P-01">${dwgSVG()}<div class="lasso" id="lasso"></div></div></div>
- <div class="pane" data-pane="graph">${paneHd('graph','그래프 뷰어')}${miniEmpty('graph','영향 그래프','알람에서 그래프를 열면 연결 관계를 확인할 수 있어요.')}</div>
+ <div class="pane" data-pane="graph">${paneHd('graph','그래프 뷰어')}<div class="ptool rv-tool" data-pin="S02-R-01"><div class="seg" id="rvMode"><button data-m="metro" class="on">계통 노선도</button><button data-m="ego">선택 중심</button></div><span class="sp"></span><button class="rvb imp" id="rvImp" data-pin="S02-R-03" title="선택 설비가 멈추면 어디까지 영향이 가는지 보여줘요">${svgI('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>',13)}영향 보기</button><button class="rvb" id="rvWide" title="3D 옆에 넓게 보기">⤢</button></div><div class="rv" id="rv"><svg id="rvSvg"></svg><div class="rv-sum" id="rvSum"></div><div class="rv-card" id="rvCard" data-pin="S02-R-02"></div><div class="rv-tip" id="rvTip"></div><div class="rv-legend" id="rvLeg"></div></div></div>
  <div class="pane" data-pane="doc">${paneHd('doc','문서 뷰어')}${miniEmpty('doc','문서 목록','탐색 패널에서 문서를 선택하면 여기에 열려요.')}</div>
  <div class="dock" id="dock" data-pin="S02-D5-01">
   <span class="grip" title="드래그하여 도구 모음 이동">${svgI('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',15)}</span>
@@ -1363,7 +1456,11 @@ function dwgSVG(){
     return '<g class="sym" data-tag="'+tag+'">'+g+'</g>'}).join('');
   return '<svg id="dwgSvg" viewBox="-48 -32 96 64" preserveAspectRatio="xMidYMid meet"><rect class="frame" x="-47" y="-31" width="94" height="62" fill="none" stroke="#9aa4b2"/><rect class="frame" x="25" y="23" width="21.5" height="7.5" fill="#fff" stroke="#9aa4b2"/>'+T(35.7,25.6,'9-36610-LM-105-901').replace('font-size="1.5"','font-size="1.3"')+T(35.7,28.3,'폐회로 냉각수 계통 P&amp;ID').replace('font-size="1.5"','font-size="1.1"')+ln+sym+'</svg>';
 }
+let SELTAG=null;
 function selectTag(id,src){
+  SELTAG=id;if(RN[id]){RV.sel=id;if($('#rv'))rvRender()}
+  if(state.railMode==='insp'&&state.lnav)renderLnav();
+  if(src!=='ai'&&typeof orbNudge==='function')orbNudge(id);
   if(typeof AI!=='undefined'&&src!=='ai'){AI.ctx=id;if(AI.open){renderCtx();if($('#bbxBody .bbx-hero'))renderHome()}}
   document.querySelectorAll('.xt-row').forEach(r=>{const on=r.querySelector('b').textContent===id;r.classList.toggle('sel',on);if(on&&src!=='tree'){r.classList.add('open');r.scrollIntoView({block:'nearest',behavior:'smooth'})}});
   const sync=!$('#syncSw')||$('#syncSw').classList.contains('on');
@@ -1592,8 +1689,8 @@ const SCEN={
   ans:'CCWP A를 멈추면 <b>HX A 냉각 유량이 약 50% 줄어요</b>. 예비 펌프 CCWP B가 자동 기동되도록 설정돼 있어 계통 정지는 없지만, 전환 중 약 30초간 <span class="w">헤드탱크 수위</span>를 지켜봐야 해요.',
   ev:[{k:'graph',b:'영향 설비 4개',s:'HX A · HX B · 헤드탱크 · CCWP B'},{k:'pid',b:'HX A 열교환기',s:'유량 −50% 예상',tag:'0-36612-M-HE-01A',c:2},{k:'3d',b:'CCWP_B_body',s:'자동 기동 대기',tag:'0-36611-M-PP-01B',c:3},{k:'data',b:'헤드탱크 수위 62%',s:'하한 경보 40%',tag:'0-36616-M-TK-01',c:4}],
   calls:[{n:1,tag:'0-36611-M-PP-01A',h:'CCWP A',v:'정지 시나리오',s:'영향 그래프 시작점'},{n:2,tag:'0-36612-M-HE-01A',h:'HX A',v:'유량 −50%',w:1,s:'냉각 성능 저하'},{n:3,tag:'0-36611-M-PP-01B',h:'CCWP B',v:'자동 기동 대기',s:'전환 약 30초'},{n:4,tag:'0-36616-M-TK-01',h:'HEAD TK',v:'수위 62%',s:'전환 중 감시'}],
-  conf:'근거 4건 · 신뢰도 높음',
-  acts:[['graph','영향 그래프 열기',1],['brief','Live Brief에 추가']],
+  rpath:1,conf:'근거 4건 · 신뢰도 높음',
+  acts:[['graph','관계 뷰에서 영향 보기',1],['brief','Live Brief에 추가']],
   fup:['CCWP A 진동이 높은 원인 후보는?','교체용 베어링 재고는 언제 들어와?']},
  stock:{keys:['재고','베어링','입고','발주'],
   steps:[['자재 마스터 조회','6309-2RS'],['재고·예약 확인','가용 0'],['발주·납기 확인','PO 1건']],
@@ -1607,9 +1704,9 @@ const AI={open:false,busy:false,calls:[],ctx:'0-36611-M-PP-01A'};
 const tagName=id=>{const t=XTAGS.find(x=>x[0]===id);return t?t[1].replace(/^.*\((.*)\)$/,'$1'):id};
 function botEls(){return ['#bbxBot','#aorbBot'].map(s=>$(s)).filter(Boolean)}
 function botState(st){botEls().forEach(b=>{b.classList.remove('think','talk','listen','alert');if(st)b.classList.add(st)})}
-function bbxToggle(v){AI.open=v===undefined?!AI.open:v;document.body.classList.toggle('bbx-open',AI.open);$('#bbxBtn').classList.toggle('on',AI.open);if(AI.open){renderCtx();if(!$('#bbxBody').children.length)renderHome();setTimeout(()=>$('#bbxIn').focus(),300)}setTimeout(placePins,320)}
+function bbxToggle(v){AI.open=v===undefined?!AI.open:v;if(AI.open&&typeof orbNudgeEnd==='function')orbNudgeEnd();document.body.classList.toggle('bbx-open',AI.open);$('#bbxBtn').classList.toggle('on',AI.open);if(AI.open){renderCtx();if(!$('#bbxBody').children.length)renderHome();setTimeout(()=>$('#bbxIn').focus(),300)}setTimeout(placePins,320)}
 function renderCtx(){const c=$('#bbxCtx');const id=AI.ctx;
-  c.innerHTML=id?'<span class="ctxchip" title="'+id+'">'+svgI(IC['3d'],13)+'<span>'+tagName(id)+' <small>'+id+'</small></span><button aria-label="맥락 해제" id="ctxX">'+svgI('<path d="M6 6l12 12M18 6L6 18"/>',11)+'</button></span><span class="src"><span>3D</span><span>도면</span><span>문서</span><span>운전</span></span>':'<span>맥락 없음 · 설비를 선택하면 그 설비 기준으로 답해요</span>';
+  c.innerHTML=id?'<span class="ctxchip" title="'+id+'">'+svgI(IC['3d'],13)+'<span>'+tagName(id)+' <small>'+id+'</small></span><button aria-label="맥락 해제" id="ctxX">'+svgI('<path d="M6 6l12 12M18 6L6 18"/>',11)+'</button></span><span class="src"><span>3D</span><span>도면</span><span>관계</span><span>문서</span><span>운전</span></span>':'<span>맥락 없음 · 설비를 선택하면 그 설비 기준으로 답해요</span>';
   const x=$('#ctxX');if(x)x.onclick=()=>{AI.ctx=null;renderCtx();if(!$('#bbxBody .msg-a'))renderHome()};
   $('#bbxIn').placeholder=id?tagName(id)+'에 대해 물어보세요':'설비, 태그, 운전 상황을 물어보세요';}
 function renderHome(){const id=AI.ctx,nm=id?tagName(id):null;
@@ -1632,6 +1729,7 @@ async function ask(q){
   while(i<html.length){if(html[i]==='<'){i=html.indexOf('>',i)+1}else i+=4;ans.innerHTML=html.slice(0,i)+'<span class="caret"></span>';body.scrollTop=body.scrollHeight;await wait(16)}
   ans.innerHTML=html;
   const ab=a.querySelector('.ab');
+  if(sc.rpath)ab.insertAdjacentHTML('beforeend',rpathHTML());
   ab.insertAdjacentHTML('beforeend','<div class="ev-hd" data-pin="S90-G-03">근거 · 공간에서 보기<span class="conf"><i></i>'+sc.conf+'</span></div><div class="evs">'+sc.ev.map((e,j)=>'<button class="ev" style="animation-delay:'+j*60+'ms" data-i="'+j+'">'+(e.c?'<span class="n">'+e.c+'</span>':'<span class="n" style="background:#c7cede">'+svgI(IC[e.k],10)+'</span>')+'<span class="t"><b>'+e.b+'</b><small>'+svgI(IC[e.k],10)+KLBL[e.k]+' · '+e.s+'</small></span></button>').join('')+'</div>');
   const has3d=!!$('#c3d');
   if(sc.calls.length){
@@ -1642,14 +1740,22 @@ async function ask(q){
   // bindings
   ab.querySelectorAll('.ev').forEach(b=>{const e=sc.ev[+b.dataset.i];
     b.onmouseenter=()=>linkTo(b,e.c);b.onmouseleave=()=>linkTo(null);
-    b.onclick=()=>{if(e.tag){if(!$('#c3d')){location.hash='#/assets/workspace';setTimeout(()=>{showSpatial(sc);selectTag(e.tag,'ai')},700);return}selectTag(e.tag,'ai')}else if(e.doc){wsOpenPane('doc');toast('문서 뷰어에서 「'+e.b+'」를 열었어요.')}else if(e.k==='graph'){wsOpenPane('graph');toast('그래프 뷰어에서 영향 관계를 열었어요.')}else toast('「'+e.b+'」 상세를 열어요.')}});
+    b.onclick=()=>{if(e.tag){if(!$('#c3d')){location.hash='#/assets/workspace';setTimeout(()=>{showSpatial(sc);selectTag(e.tag,'ai')},700);return}selectTag(e.tag,'ai')}else if(e.doc){wsOpenPane('doc');toast('문서 뷰어에서 「'+e.b+'」를 열었어요.')}else if(e.k==='graph'){rvOpenImpact(AI.ctx||'0-36611-M-PP-01A')}else toast('「'+e.b+'」 상세를 열어요.')}});
   const clr=ab.querySelector('.clr');if(clr)clr.onclick=()=>{clearSpatial();clr.closest('.spnote').remove()};
   const g3=ab.querySelector('.go3');if(g3)g3.onclick=()=>{location.hash='#/assets/workspace';setTimeout(()=>showSpatial(sc),700)};
-  ab.querySelectorAll('.acts2 button').forEach(b=>b.onclick=()=>toast('「'+b.textContent+'」 — 다음 단계 화면으로 이어져요 (시안).'));
+  ab.querySelectorAll('.acts2 button').forEach(b=>b.onclick=()=>{if(b.textContent.includes('영향')){rvOpenImpact(AI.ctx||'0-36611-M-PP-01A');return}toast('「'+b.textContent+'」 — 다음 단계 화면으로 이어져요 (시안).')});
+  ab.querySelectorAll('.rpath .nd').forEach(n=>n.onclick=()=>selectTag(n.dataset.tag,'ai'));const rg=ab.querySelector('.rpath .go');if(rg)rg.onclick=()=>rvOpenImpact(AI.ctx||'0-36611-M-PP-01A');
   ab.querySelectorAll('.fups button').forEach(b=>b.onclick=()=>ask(b.dataset.q));
   ab.querySelectorAll('.fb button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');if(b.title==='복사')toast('답변을 복사했어요.')});
   body.scrollTop=body.scrollHeight;await wait(900);botState(null);AI.busy=false;
 }
+
+function rpathHTML(){const N=(t,l,c,x)=>'<span class="nd '+(c||'')+'" data-tag="'+t+'">'+l+(x?'<small>'+x+'</small>':'')+'</span>',A=(v,d)=>'<span class="ar'+(d?' d':'')+'">'+(d?'┄':'─')+v+(d?'┄':'→')+'</span>';
+  return '<div class="rpath" data-pin="S90-G-06"><div class="hd">'+svgI(IC.graph,13)+'관계 경로 <small>· 온톨로지 그래프에서 찾은 연결</small></div>'
+  +'<div class="ln">'+N('0-36611-M-PP-01A','CCWP A','s','정지')+A('냉각수')+N('0-36610-CC-MV-001A','MV-001A')+A('')+N('0-36612-M-HE-01A','HX A','h','유량 −50%')+A('')+N('0-36610-J-CC-PT-001','공급 헤더','h','압력 저하')+'</div>'
+  +'<div class="ln">'+N('0-36610-J-CC-PT-001','PT-001','h','저압 감지')+A('자동 기동',1)+N('0-36611-M-PP-01B','CCWP B','h','약 30초')+'</div>'
+  +'<div class="ln">'+N('0-36616-M-TK-01','HEAD TK','h','수위 감시')+'<span class="ar">전환 중 보충수 공급</span></div>'
+  +'<button class="go">'+svgI(IC.graph,13)+'관계 뷰에서 영향 범위 보기</button></div>'}
 function showSpatial(sc){
   AI.calls=sc.calls.slice();renderCalls();
   const first=sc.calls[0];if(first&&V3)aiFrame(sc.calls);
@@ -1690,7 +1796,7 @@ function initBitbox(){
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='j'){e.preventDefault();bbxToggle()}});
   $('.bbx-body').addEventListener('scroll',()=>linkTo(null));
 }
-function bindOrb(){const o=$('#aorb');if(!o)return;const pn=o.closest('.pane');if(pn){if(getComputedStyle(pn).position==='static')pn.style.position='relative';pn.appendChild(o)}o.onclick=e=>{e.stopPropagation();if(!AI.open)bbxToggle(true);else $('#bbxIn').focus()};if(AI.calls.length)setTimeout(renderCalls,300)}
+function bindOrb(){const o=$('#aorb');if(!o)return;const pn=o.closest('.pane');if(pn){if(getComputedStyle(pn).position==='static')pn.style.position='relative';pn.appendChild(o)}o.onclick=e=>{e.stopPropagation();if(o._nq){const q=o._nq;orbNudgeEnd();ask(q);return}if(!AI.open)bbxToggle(true);else $('#bbxIn').focus()};if(AI.calls.length)setTimeout(renderCalls,300)}
 
 
 /* ============ Start Hub living background (S00-H-07) ============ */
@@ -1761,6 +1867,159 @@ function drawAura(ctx,t){const W=HUBFX.W,H=HUBFX.H,dk=isDark();
   B.forEach((b,i)=>{const x=W*(b.px+Math.sin(t*b.sp+i*2)*b.rx),y=H*(b.py+Math.cos(t*b.sp*1.3+i)*b.ry),rr=W*b.r;const g=ctx.createRadialGradient(x,y,0,x,y,rr);g.addColorStop(0,'rgba('+b.c+','+b.a+')');g.addColorStop(1,'rgba('+b.c+',0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)});
   ctx.globalCompositeOperation='source-over'}
 
+
+/* ============ 관계 뷰 (S02-R) — 시안 데이터 ============ */
+const RN={
+ '0-36616-M-TK-01':{n:'HEAD TK',x:70,y:180,big:1},
+ '0-36610-001-HB2D-100':{n:'흡입 001',x:140,y:120},
+ '0-36610-002-HB2D-800':{n:'흡입 002',x:140,y:240},
+ '0-36611-M-PP-01A':{n:'CCWP A',x:220,y:120,big:1},
+ '0-36611-M-PP-01B':{n:'CCWP B',x:220,y:240,big:1},
+ '0-36610-CC-MV-001A':{n:'MV-001A',x:300,y:120},
+ '0-36610-CC-MV-001B':{n:'MV-001B',x:300,y:240},
+ '0-36612-M-HE-01A':{n:'HX A',x:390,y:120,big:1},
+ '0-36612-M-HE-01B':{n:'HX B',x:390,y:240,big:1},
+ '0-36610-CC-MV-002A':{n:'MV-002A',x:470,y:120},
+ '0-36610-CC-MV-002B':{n:'MV-002B',x:470,y:240},
+ '0-36613-M-FL-01A':{n:'FL-01A',x:545,y:120},
+ '0-36613-M-FL-01B':{n:'FL-01B',x:545,y:240},
+ 'HDR':{n:'공급 헤더',x:620,y:180,virt:1},
+ '0-36610-J-CC-PT-001':{n:'PT-001',x:690,y:105},
+ 'LOAD':{n:'사용처',x:750,y:180,virt:1},
+ '0-36420-901-HL6D-600':{n:'해수 901',x:390,y:40,sw:1},
+ '0-36420-902-HL6D-450':{n:'해수 902',x:390,y:305,sw:1}
+};
+// [from,to,type,verb,src,conf,via]  src: dwg 도면 추출 · logic 운전 로직 문서 · ai BITBOX 추론(미확인)
+const RE=[
+ ['0-36616-M-TK-01','0-36610-001-HB2D-100','flow','보충수를 공급','dwg'],
+ ['0-36616-M-TK-01','0-36610-002-HB2D-800','flow','보충수를 공급','dwg'],
+ ['0-36610-001-HB2D-100','0-36611-M-PP-01A','flow','흡입 배관','dwg'],
+ ['0-36610-002-HB2D-800','0-36611-M-PP-01B','flow','흡입 배관','dwg'],
+ ['0-36611-M-PP-01A','0-36610-CC-MV-001A','flow','냉각수를 보냄','dwg'],
+ ['0-36611-M-PP-01B','0-36610-CC-MV-001B','flow','냉각수를 보냄','dwg'],
+ ['0-36610-CC-MV-001A','0-36612-M-HE-01A','flow','유량을 열고 닫음','dwg'],
+ ['0-36610-CC-MV-001B','0-36612-M-HE-01B','flow','유량을 열고 닫음','dwg'],
+ ['0-36612-M-HE-01A','0-36610-CC-MV-002A','flow','냉각된 물을 보냄','dwg'],
+ ['0-36612-M-HE-01B','0-36610-CC-MV-002B','flow','냉각된 물을 보냄','dwg'],
+ ['0-36610-CC-MV-002A','0-36613-M-FL-01A','flow','여과기로 보냄','dwg'],
+ ['0-36610-CC-MV-002B','0-36613-M-FL-01B','flow','여과기로 보냄','dwg'],
+ ['0-36613-M-FL-01A','HDR','flow','공급 헤더로 합류','dwg'],
+ ['0-36613-M-FL-01B','HDR','flow','공급 헤더로 합류','dwg'],
+ ['HDR','LOAD','flow','사용처에 공급','dwg'],
+ ['LOAD','0-36616-M-TK-01','flow','환수','dwg',0,[[750,180],[750,345],[70,345],[70,180]]],
+ ['0-36610-J-CC-PT-001','HDR','measure','공급 압력을 측정','dwg'],
+ ['0-36611-M-PP-01B','0-36611-M-PP-01A','standby','예비로 대기','logic'],
+ ['0-36610-J-CC-PT-001','0-36611-M-PP-01B','control','저압 시 자동 기동 신호','ai',.82,[[690,105],[690,72],[180,72],[180,240],[220,240]]],
+ ['0-36420-901-HL6D-600','0-36612-M-HE-01A','sw','해수로 냉각','dwg'],
+ ['0-36420-901-HL6D-600','0-36612-M-HE-01B','sw','해수로 냉각','dwg',0,[[390,40],[428,40],[428,240],[390,240]]],
+ ['0-36612-M-HE-01A','0-36420-902-HL6D-450','sw','해수 배출','dwg',0,[[390,120],[352,120],[352,305],[390,305]]],
+ ['0-36612-M-HE-01B','0-36420-902-HL6D-450','sw','해수 배출','dwg']
+];
+const RSRC={dwg:'도면 자동 추출 · 9-36610-LM-105-901',logic:'운전 로직 문서 · CCW 운전 절차서 4.2',ai:'BITBOX 추론 · 운전 로직 문서 p.12 + 운전 이력'};
+const RTYPE={flow:'흐름',sw:'해수 냉각',standby:'예비',measure:'계측',control:'제어'};
+const IMPACT={'0-36611-M-PP-01A':{src:'정지',fx:{'0-36612-M-HE-01A':'유량 −50%','0-36611-M-PP-01B':'자동 기동 · 약 30초','HDR':'공급 압력 저하','0-36610-J-CC-PT-001':'저압 감지','0-36616-M-TK-01':'전환 중 수위 감시'},sum:'계통 정지 없음 · 예비 펌프 자동 기동'}};
+const RV={mode:'metro',imp:false,sel:'0-36611-M-PP-01A',ro:null,prevWS:null};
+const rnName=id=>(RN[id]||{}).n||tagName(id);
+function rvLegend(){const L=(d,c,w,da)=>'<svg width="22" height="8"><path d="M1 4H21" stroke="'+c+'" stroke-width="'+w+'"'+(da?' stroke-dasharray="'+da+'"':'')+' stroke-linecap="round"/></svg>';
+ return '<span>'+L(0,'#4370ff',4)+'흐름</span><span>'+L(0,'#9aa6b8',3)+'해수</span><span>'+L(0,'#4370ff',2,'6 5')+'예비</span><span>'+L(0,'#6b7280',1.6,'2 4')+'계측·제어</span><span>'+L(0,'#7c5cff',2,'5 4')+'AI 추론 · 미확인</span>'}
+function rvLayout(W,H){
+  const pos={};
+  if(RV.mode==='metro'){const k=Math.min(W/800,(H-40)/370),ox=(W-800*k)/2,oy=Math.max(6,(H-40-370*k)/2);const sx=k,sy=k;Object.keys(RN).forEach(id=>pos[id]=[RN[id].x*k+ox,RN[id].y*k+oy]);return {pos,keep:Object.keys(RN),sx,sy,ox,oy}}
+  // 선택 중심: 1·2단계 이웃
+  const c=RN[RV.sel]?RV.sel:'0-36611-M-PP-01A';const d={[c]:0};let fr=[c];
+  const DM=W<560?1:2;for(let k=1;k<=DM;k++){const nx=[];RE.forEach(e=>{[[e[0],e[1]],[e[1],e[0]]].forEach(([a,b])=>{if(fr.includes(a)&&d[b]===undefined&&!(k===2&&RN[b].virt&&RN[a].virt)){d[b]=k;nx.push(b)}})});fr=nx}
+  const cx=W/2,cy=(H-30)/2+6,rx=Math.min(W*(DM===1?.36:.30),260),ry=Math.min((H-30)*(DM===1?.36:.34),150);pos[c]=[cx,cy];
+  const ang={};const d1=Object.keys(d).filter(k=>d[k]===1);
+  const grp=id=>{const e=RE.find(e=>(e[0]===id&&e[1]===c)||(e[1]===id&&e[0]===c));if(!e)return 2;if(e[2]!=='flow'&&e[2]!=='sw')return 2;return e[1]===c?0:1};
+  const G=[[],[],[]];d1.forEach(id=>G[grp(id)].push(id));
+  const place=(arr,base,spread)=>arr.forEach((id,i)=>{const a=base+(arr.length>1?(i/(arr.length-1)-.5)*spread:0);ang[id]=a;pos[id]=[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]});
+  place(G[0],Math.PI,1.1);place(G[1],0,1.1);place(G[2],-Math.PI/2,1.3);
+  const d2=Object.keys(d).filter(k=>d[k]===2);const used={};
+  d2.forEach(id=>{const par=d1.find(p=>RE.some(e=>(e[0]===p&&e[1]===id)||(e[1]===p&&e[0]===id)));const a0=par?ang[par]:Math.PI/2;used[par]=(used[par]||0)+1;const a=a0+(used[par]-1)*.32-.0;pos[id]=[cx+Math.cos(a)*rx*1.78,cy+Math.sin(a)*ry*1.75]});
+  Object.keys(pos).forEach(k=>{pos[k][0]=Math.max(42,Math.min(W-42,pos[k][0]));pos[k][1]=Math.max(28,Math.min(H-44,pos[k][1]))});
+  return {pos,keep:Object.keys(d),d}}
+function rvPath(e,L){const P=L.pos;const a=P[e[0]],b=P[e[1]];
+  if(RV.mode==='metro'){if(e[6])return 'M'+e[6].map(p=>(p[0]*L.sx+L.ox).toFixed(1)+','+(p[1]*L.sy+L.oy).toFixed(1)).join(' L');
+    if(Math.abs(a[1]-b[1])<1||Math.abs(a[0]-b[0])<1)return 'M'+a+' L'+b;const mx=(a[0]+b[0])/2;return 'M'+a+' H'+mx+' V'+b[1]+' H'+b[0]}
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,ra=(RN[e[0]].virt?9:10),rb=(RN[e[1]].virt?11:13);return 'M'+(a[0]+dx/l*ra).toFixed(1)+','+(a[1]+dy/l*ra).toFixed(1)+' L'+(b[0]-dx/l*rb).toFixed(1)+','+(b[1]-dy/l*rb).toFixed(1)}
+function rvImpactSet(){const s=RV.sel,hit={},eh=new Set();hit[s]=0;let fr=[s],k=0;
+  while(fr.length&&k<8){k++;const nx=[];RE.forEach((e,i)=>{const [a,b,t]=e;
+    if(t==='flow'&&fr.includes(a)&&hit[b]===undefined&&a!=='LOAD'){hit[b]=k;nx.push(b);eh.add(i)}
+    if((t==='standby'||t==='measure')&&fr.includes(b)&&hit[a]===undefined){hit[a]=k;eh.add(i)}});fr=nx}
+  const fx=(IMPACT[s]||{}).fx||{};Object.keys(fx).forEach(id=>{if(hit[id]===undefined)hit[id]=2})
+  return {hit,eh}}
+function rvRender(){
+  const rv=$('#rv'),svg=$('#rvSvg');if(!rv||!svg)return;const W=rv.clientWidth,H=rv.clientHeight;if(!W||!H)return;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);const L=rvLayout(W,H);const narrow=W<560;
+  const imp=RV.imp?rvImpactSet():null;rv.classList.toggle('impact',!!imp);
+  let h='<defs><marker id="rvAr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa6b8"/></marker></defs>';
+  RE.forEach((e,i)=>{if(!L.keep.includes(e[0])||!L.keep.includes(e[1]))return;const cls='re '+e[2]+(e[4]==='ai'?' ai':'')+(imp&&imp.eh.has(i)?' hitx':'');const d=rvPath(e,L);
+    let vb='';if(RV.mode==='ego'&&(!narrow||L.d[e[0]]+L.d[e[1]]<=1)){const a=L.pos[e[0]],b=L.pos[e[1]];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const w=e[3].length*11+12;vb='<g class="vbw"><rect class="vbg" x="'+(mx-w/2)+'" y="'+(my-9)+'" width="'+w+'" height="18" rx="9"/><text class="vb" x="'+mx+'" y="'+(my+4)+'" text-anchor="middle">'+e[3]+'</text></g>'}
+    h+='<g class="'+cls+'" data-i="'+i+'"><path class="ln" d="'+d+'"'+(RV.mode==='ego'?' marker-end="url(#rvAr)"':'')+'/><path class="hit" d="'+d+'"/>'+vb+'</g>'});
+  L.keep.forEach(id=>{const n=RN[id],p=L.pos[id];if(!p)return;const sel=id===RV.sel;const big=n.big||sel||RV.mode==='ego';
+    const cls='rn'+(n.virt?' virt':'')+(n.sw?' sw':'')+(sel?' sel':'')+(imp&&imp.hit[id]!==undefined&&id!==RV.sel?' hitx':'')+(imp&&id===RV.sel?' src':'');
+    const r=n.virt?0:(n.big||sel?8:6);const below=RV.mode==='ego'?true:(n.y>=180);const ty=below?p[1]+(r||6)+15:p[1]-(r||6)-8;
+    const showLbl=!narrow||RV.mode==='ego'||n.big||sel||(imp&&imp.hit[id]!==undefined);
+    const IM=IMPACT[RV.sel];const fxT=imp&&imp.hit[id]!==undefined?(id===RV.sel?((IM||{}).src||'정지'):(IM?(IM.fx[id]||''):(n.virt?'':'하류 '+imp.hit[id]+'단계'))):'';
+    const fw=fxT.length*10+14,fy=below?ty+6:ty-30;
+    h+='<g class="'+cls+'" data-id="'+id+'" style="--d:'+(imp?(imp.hit[id]||0)*.32:0)+'s">'+(sel?'<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+8)+'"/>':'')+(n.virt?'<rect x="'+(p[0]-7)+'" y="'+(p[1]-7)+'" width="14" height="14" rx="3"/>':'<circle class="o" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/>')+(showLbl?'<text x="'+p[0]+'" y="'+ty+'" text-anchor="middle">'+n.n+'</text>':'')+(fxT&&showLbl?'<g class="fx"><rect x="'+(p[0]-fw/2)+'" y="'+fy+'" width="'+fw+'" height="18" rx="4"/><text x="'+p[0]+'" y="'+(fy+13)+'" text-anchor="middle">'+fxT+'</text></g>':'')+'</g>'});
+  svg.innerHTML=h;$('#rvLeg').innerHTML=rvLegend();
+  const tip=$('#rvTip');
+  svg.querySelectorAll('.rn').forEach(g=>{const id=g.dataset.id;
+    g.onmouseenter=()=>{rvNear(id);document.querySelectorAll('#dwgSvg .sym').forEach(s=>s.classList.toggle('rvh',s.dataset.tag===id));const b=g.getBoundingClientRect(),rb=rv.getBoundingClientRect();tip.textContent=(RN[id].virt?RN[id].n:rnName(id)+' · '+id);tip.style.left=Math.min(rb.width-180,Math.max(4,b.left-rb.left-20))+'px';tip.style.top=(b.top-rb.top-28)+'px';tip.classList.add('show')};
+    g.onmouseleave=()=>{rvNear(null);document.querySelectorAll('#dwgSvg .sym.rvh').forEach(s=>s.classList.remove('rvh'));tip.classList.remove('show')};
+    g.onclick=e=>{e.stopPropagation();if(RN[id].virt){toast('「'+RN[id].n+'」는 설비가 아닌 계통 구간이에요.');return}selectTag(id,'graph')}});
+  svg.querySelectorAll('.re').forEach(g=>{g.onclick=ev=>{ev.stopPropagation();rvCard(+g.dataset.i,ev)};g.onmouseenter=()=>g.classList.add('on');g.onmouseleave=()=>g.classList.remove('on')});
+  // 영향 요약
+  const sum=$('#rvSum');if(imp){const n=Object.keys(imp.hit).filter(k=>k!==RV.sel&&!RN[k].virt).length;const I=IMPACT[RV.sel];
+    sum.innerHTML='<span><span class="k">'+n+'</span>곳 영향</span><b>'+rnName(RV.sel)+' '+((I||{}).src||'정지')+' 시</b><span>'+(I?I.sum:'하류 설비 기준 · 운전 로직 미반영')+'</span><span class="acts"><button class="ai" id="rvAsk">'+svgI(IC.spark,12)+'BITBOX 설명</button><button id="rvBrief">Live Brief에 추가</button></span>';sum.classList.add('show');
+    $('#rvAsk').onclick=()=>ask(rnName(RV.sel)+'를 멈추면 영향받는 설비는?');$('#rvBrief').onclick=()=>toast('Live Brief「진행 중」에 영향 범위를 추가했어요 (시안).');
+    document.querySelectorAll('#dwgSvg .sym').forEach(s=>s.classList.toggle('imp',imp.hit[s.dataset.tag]!==undefined));
+  }else{sum.classList.remove('show');document.querySelectorAll('#dwgSvg .sym.imp').forEach(s=>s.classList.remove('imp'))}
+  $('#rvImp').classList.toggle('on',RV.imp);$('#rvMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===RV.mode));
+}
+function rvNear(id){const rv=$('#rv');if(!id){rv.classList.remove('dimmed');rv.querySelectorAll('.near').forEach(x=>x.classList.remove('near'));return}
+  rv.classList.add('dimmed');const nb=new Set([id]);RE.forEach((e,i)=>{if(e[0]===id||e[1]===id){nb.add(e[0]);nb.add(e[1]);const g=rv.querySelector('.re[data-i="'+i+'"]');if(g)g.classList.add('near')}});rv.querySelectorAll('.rn').forEach(g=>g.classList.toggle('near',nb.has(g.dataset.id)))}
+function rvCard(i,ev){const e=RE[i],c=$('#rvCard'),rv=$('#rv'),rb=rv.getBoundingClientRect();const ai=e[4]==='ai';
+  c.innerHTML='<div class="hd">'+rnName(e[0])+'<span class="ar">→</span>'+rnName(e[1])+'<button class="x" aria-label="닫기">'+svgI('<path d="M6 6l12 12M18 6L6 18"/>',12)+'</button></div><div class="vbx">'+rnName(e[0])+'는 '+rnName(e[1])+'에 「'+e[3]+'」</div><dl><dt>유형</dt><dd>'+RTYPE[e[2]]+'</dd><dt>출처</dt><dd>'+RSRC[e[4]]+'</dd><dt>상태</dt><dd>'+(ai?'<span class="stt ai"><i></i>AI 추론 · 미확인</span><div class="bar"><i style="width:'+Math.round(e[5]*100)+'%"></i></div><small style="color:var(--text-3)">신뢰도 '+Math.round(e[5]*100)+'% · 담당자 확인 전까지 답변 근거로 쓰지 않음</small>':'<span class="stt"><i></i>확인됨</span> <small style="color:var(--text-3)">· 11.12 전자도면팀</small>')+'</dd></dl><div class="btns">'+(ai?'<button class="pri" data-a="ok">관계 확인</button><button data-a="fix">수정 요청</button>':'<button data-a="src">출처 도면 열기</button><button data-a="fix">수정 요청</button>')+'</div>';
+  c.classList.add('show');const x=Math.min(rb.width-278,Math.max(8,ev.clientX-rb.left+12)),y=Math.min(rb.height-c.offsetHeight-8,Math.max(8,ev.clientY-rb.top-20));c.style.left=x+'px';c.style.top=y+'px';
+  c.querySelector('.x').onclick=()=>c.classList.remove('show');
+  c.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='ok'){e[4]='logic';e[5]=0;c.classList.remove('show');rvRender();toast('관계를 확인했어요. 이제 BITBOX 답변 근거로 쓰여요.')}else if(a==='src'){wsOpenPane('pid');selectTag(e[0],'graph');c.classList.remove('show')}else toast('수정 요청을 전자도면팀 관계 편집 대기열에 올렸어요 (시안).')})}
+function rvWide(on){if(on){if(!RV.prevWS)RV.prevWS=JSON.stringify({lay:WS.lay,vis:WS.vis,tab:WS.tab});WS.lay='cols';WS.vis={'3d':true,pid:false,graph:true,doc:false};WS.sz.cols=[1,1.25]}else if(RV.prevWS){const p=JSON.parse(RV.prevWS);WS.lay=p.lay;WS.vis=p.vis;WS.tab=p.tab;RV.prevWS=null}wsArrange();setTimeout(rvRender,80);$('#rvWide').textContent=RV.prevWS?'⤡':'⤢';$('#rvWide').title=RV.prevWS?'원래 배치로':'3D 옆에 넓게 보기'}
+function rvOpenImpact(id){const go=()=>{RV.sel=id||RV.sel;RV.imp=true;RV.mode='metro';WS.vis.graph=true;rvWide(true);setTimeout(()=>{rvRender();const p=TAG_POS[RV.sel];if(p&&V3)flyTo(p[0],p[1],true,RV.sel)},120);toast('관계 뷰에서 영향 범위를 열었어요.','원래 배치로',()=>rvWide(false))};
+  if(!$('#rv')){location.hash='#/assets/workspace';setTimeout(go,700)}else go()}
+function initRV(){const rv=$('#rv');if(!rv)return;RV.prevWS=null;
+  $('#rvMode').querySelectorAll('button').forEach(b=>b.onclick=()=>{RV.mode=b.dataset.m;$('#rvCard').classList.remove('show');rvRender()});
+  $('#rvImp').onclick=()=>{RV.imp=!RV.imp;$('#rvCard').classList.remove('show');rvRender();if(RV.imp)toast(rnName(RV.sel)+'가 멈췄을 때 영향이 퍼지는 경로예요.')};
+  $('#rvWide').onclick=()=>rvWide(!RV.prevWS);
+  rv.addEventListener('click',()=>$('#rvCard').classList.remove('show'));
+  if(RV.ro)RV.ro.disconnect();RV.ro=new ResizeObserver(()=>rvRender());RV.ro.observe(rv);rvRender()}
+
+/* ============ 인스펙터 — 관계 (S02-R-04) ============ */
+const TSTAT={'0-36611-M-PP-01A':[['w','진동 높음'],['','운전 중']],'0-36611-M-PP-01B':[['','대기 · 예비']]};
+function inspHTML(id){const t=XTAGS.find(x=>x[0]===id);if(!t)return '';const nm=rnName(id);
+  const rel=RE.map((e,i)=>({e,i})).filter(o=>o.e[0]===id||o.e[1]===id);
+  const row=o=>{const e=o.e,out=e[0]===id,other=out?e[1]:e[0];const vb=out?e[3]+' →':'← '+e[3];return '<button class="rrow" data-to="'+other+'" data-i="'+o.i+'"><i class="pv'+(e[4]==='ai'?' ai':'')+'"></i><span class="vb">'+vb+'</span><b>'+rnName(other)+'</b></button>'};
+  const up=rel.filter(o=>(o.e[2]==='flow'||o.e[2]==='sw')&&o.e[1]===id),dn=rel.filter(o=>(o.e[2]==='flow'||o.e[2]==='sw')&&o.e[0]===id),ot=rel.filter(o=>!['flow','sw'].includes(o.e[2]));
+  const g=(h,a)=>a.length?'<div class="rg">'+h+'</div>'+a.map(row).join(''):'';
+  const aiN=rel.filter(o=>o.e[4]==='ai').length;
+  return '<div class="insp" data-pin="S02-R-04"><div class="ih"><b>'+nm+'</b><small>'+id+' · '+t[1].replace(/\s*\(.*\)$/,'')+'</small><div class="ist">'+(TSTAT[id]||[['','운전 중']]).map(s=>'<span class="'+s[0]+'">'+s[1]+'</span>').join('')+'</div></div>'
+   +'<div><h5>속성</h5><dl><dt>계통</dt><dd>폐회로 냉각수 (CCW)</dd><dt>도면</dt><dd>9-36610-LM-105-901</dd><dt>연결 자료</dt><dd>3D '+t[4].length+' · 도면 '+t[3].length+' · 문서 '+t[2].length+'</dd></dl></div>'
+   +'<div><h5>관계 <span class="n">'+rel.length+'</span><button id="inspRv">관계 뷰에서 보기 →</button></h5>'+g('받는 곳 · 상류',up)+g('보내는 곳 · 하류',dn)+g('예비 · 계측 · 제어',ot)
+   +(aiN?'<div class="ai-row">'+svgI(IC.spark,12)+'AI가 추론한 관계 '+aiN+'건 · 확인 필요<button id="inspAi">검토</button></div>':'')
+   +'<div class="lg"><span><i class="pv"></i>확인된 관계</span><span><i class="pv ai"></i>AI 추론 · 미확인</span></div></div></div>'}
+function bindInsp(body){body.querySelectorAll('.rrow').forEach(b=>b.onclick=()=>{const to=b.dataset.to;if(RN[to]&&RN[to].virt){toast('「'+RN[to].n+'」는 계통 구간이에요.');return}selectTag(to,'insp')});
+  const r=$('#inspRv');if(r)r.onclick=()=>{WS.vis.graph=true;RV.mode='ego';rvWide(true)};
+  const a=$('#inspAi');if(a)a.onclick=()=>{WS.vis.graph=true;RV.mode='metro';rvWide(true);setTimeout(()=>{const i=RE.findIndex(e=>e[4]==='ai'&&(e[0]===SELTAG||e[1]===SELTAG));const g=document.querySelector('#rv .re[data-i="'+i+'"]');if(g){const b=g.getBoundingClientRect();rvCard(i,{clientX:b.left+b.width/2,clientY:b.top+b.height/2})}},300)}}
+
+/* ============ 오브 살핌 (S90-D6-03) ============ */
+const NUDGE={'0-36611-M-PP-01A':{h:'CCWP A · 진동 7.1 mm/s',m:'평소보다 높아요. <u>원인 후보를 볼까요?</u>',q:'CCWP A 진동이 높은 원인 후보는?'}};
+const NUDGED={};let nudgeT=0;
+function orbNudge(id){const n=NUDGE[id];if(!n||NUDGED[id]||AI.open||AI.busy)return;NUDGED[id]=1;clearTimeout(nudgeT);
+  nudgeT=setTimeout(()=>{const o=$('#aorb'),s=$('#aorbSay');if(!o||!s||AI.open)return;s.innerHTML='<b>'+n.h+'</b>'+n.m;o._nq=n.q;o.classList.add('nudge','saying');botState('alert');
+    s.onclick=e=>{e.stopPropagation();orbNudgeEnd();ask(n.q)};nudgeT=setTimeout(orbNudgeEnd,7000)},1400)}
+function orbNudgeEnd(){const o=$('#aorb'),s=$('#aorbSay');if(!o)return;o.classList.remove('nudge','saying');o._nq=null;if(s){s.textContent='여기예요';s.onclick=null}if(!AI.busy)botState(null)}
+
 function route(){
   const h=location.hash||'#/start';
   if(h.startsWith('#/login')){showLogin();return}
@@ -1785,7 +2044,7 @@ function bindView(){
   const hs=$('#hubSearch');if(hs)hs.onclick=()=>toast('통합 검색 오버레이는 2차 항목(S90-A3-01)이에요.');
   const kp=document.querySelectorAll('.kpi b[data-to]');
   if(kp.length){const first=!sessionStorageSafe('hubSeen');kp.forEach(b=>{const to=+b.dataset.to;if(!first){b.textContent=to.toLocaleString();return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/800);const e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-  init3D();initWS();initMinimap();initDwg();init3DLens();bindOrb();initStudio();
+  init3D();initWS();initMinimap();initDwg();init3DLens();bindOrb();initRV();initStudio();
   const db=$('#dispBtn');if(db)db.onclick=()=>{document.body.classList.toggle('display-mode');db.textContent=document.body.classList.contains('display-mode')?'⤡ 기본 크기':'⤢ 표시 모드';setTimeout(placePins,50)};
 }
 function sessionStorageSafe(k){try{const v=sessionStorage.getItem(k);sessionStorage.setItem(k,'1');return v}catch(e){const v=mem['ss'+k];mem['ss'+k]='1';return v}}
@@ -1818,7 +2077,7 @@ addEventListener('hashchange',route);
 
 /* ---------- Init ---------- */
 setStartPref(startPref(),true);
-const PIN_SCREEN={'S05-H-01':'#/studio/3d-studio','S05-H-02':'#/studio/3d-studio','S05-H-03':'#/studio/3d-studio','S02-D3-01':'#/assets/workspace','S00-1-01':'#/login','S00-H-01':'#/start','S00-H-03':'#/start','S00-H-04':'#/start','S00-H-05':'#/start','S00-H-06':'#/start','S00-H-07':'#/start','S00-H-08':'#/start','S90-T-01':'#/start','S01-D-01':'#/brief','S90-B-02':'#/ops/alarms','S90-Z-05':'#/ops/alarms','S90-B-01':'#/assets/workspace','S90-A4-01':'#/start','S02-C1-01':'#/assets/workspace','S02-C3-01':'#/assets/workspace','S02-D4-01':'#/assets/workspace','S02-D3-02':'#/assets/workspace','S02-E-01':'#/assets/workspace','S90-G-02':'#/assets/workspace','S90-D6-02':'#/assets/workspace','S90-G-01':'#/assets/workspace','S90-G-03':'#/assets/workspace','S90-G6-01':'#/assets/workspace','S90-G-04':'#/assets/workspace','S90-G-05':'#/assets/workspace','S02-E-02':'#/assets/workspace','S02-E-03':'#/assets/workspace','S02-P-01':'#/assets/workspace','S02-D3-03':'#/assets/workspace','S02-D5-01':'#/assets/workspace','S02-D5-02':'#/assets/workspace','S90-A2-02':'#/ops/alarms'};
+const PIN_SCREEN={'S05-H-01':'#/studio/3d-studio','S05-H-02':'#/studio/3d-studio','S05-H-03':'#/studio/3d-studio','S02-D3-01':'#/assets/workspace','S00-1-01':'#/login','S00-H-01':'#/start','S00-H-03':'#/start','S00-H-04':'#/start','S00-H-05':'#/start','S00-H-06':'#/start','S00-H-07':'#/start','S00-H-08':'#/start','S90-T-01':'#/start','S01-D-01':'#/brief','S90-B-02':'#/ops/alarms','S90-Z-05':'#/ops/alarms','S90-B-01':'#/assets/workspace','S90-A4-01':'#/start','S02-C1-01':'#/assets/workspace','S02-C3-01':'#/assets/workspace','S02-D4-01':'#/assets/workspace','S02-D3-02':'#/assets/workspace','S02-E-01':'#/assets/workspace','S90-G-02':'#/assets/workspace','S90-D6-02':'#/assets/workspace','S90-G-01':'#/assets/workspace','S90-G-03':'#/assets/workspace','S90-G6-01':'#/assets/workspace','S90-G-04':'#/assets/workspace','S90-G-05':'#/assets/workspace','S02-E-02':'#/assets/workspace','S02-E-03':'#/assets/workspace','S02-P-01':'#/assets/workspace','S02-D3-03':'#/assets/workspace','S02-D5-01':'#/assets/workspace','S02-D5-02':'#/assets/workspace','S90-A2-02':'#/ops/alarms','S02-R-01':'#/assets/workspace','S02-R-02':'#/assets/workspace','S02-R-03':'#/assets/workspace','S02-R-04':'#/assets/workspace','S90-G-06':'#/assets/workspace','S90-D6-03':'#/assets/workspace'};
 let deep=(location.hash.match(/[?&]pin=([\w-]+)/)||[])[1];
 const pm=location.hash.match(/^#pin-([\w-]+)$/);
 if(pm){deep=pm[1];const scr=PIN_SCREEN[deep]||'#/start';history.replaceState(null,'',scr==='#/login'?'#/start':scr);if(scr==='#/login')showLogin()}
