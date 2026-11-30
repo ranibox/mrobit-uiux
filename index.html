@@ -938,7 +938,8 @@ body.dark .rpath{background:#172130}body.dark .rpath .nd{background:#223047}body
 .orb-tgt{position:fixed;z-index:8999;pointer-events:none;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px dashed #7c5cff;background:rgba(124,92,255,.1);animation:orbTgt 1s ease-in-out infinite;display:none}.orb-tgt.on{display:block}
 @keyframes orbTgt{50%{transform:scale(1.15)}}
 body.orb-dragging{cursor:grabbing}body.orb-dragging .dwg .sym.orbt .sh{stroke:#7c5cff;stroke-width:2.2px;fill:rgba(124,92,255,.14)}
-.opop{position:absolute;z-index:120;width:250px;transform:translate(-50%,calc(-100% - 22px));background:#fff;border:1px solid rgba(124,92,255,.35);border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.2);padding:12px;font-size:12px;color:var(--text-2);animation:rvIn .25s ease}
+.opop{position:absolute;z-index:120;width:250px;transform:translate(-50%,calc(-100% - 22px));transform-origin:50% calc(100% + 22px);background:#fff;border:1px solid rgba(124,92,255,.35);border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.2);padding:12px;font-size:12px;color:var(--text-2);animation:opopIn .2s cubic-bezier(.3,.7,.2,1) both}
+@keyframes opopIn{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
 .opop.off{display:none}.opop::after{content:"";position:absolute;left:50%;bottom:-22px;width:1.5px;height:22px;background:#7c5cff;transform:translateX(-50%)}
 .opop::before{content:"";position:absolute;left:50%;bottom:-27px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7c5cff;box-shadow:0 0 0 4px rgba(124,92,255,.2)}
 .opop .h{display:flex;align-items:center;gap:6px}.opop .h b{font-size:15px;color:var(--text)}.opop .h button{margin-left:auto;color:var(--text-3);padding:2px;border-radius:5px}
@@ -1012,14 +1013,14 @@ body.dark .insp .kgrid div{background:#223047}
 body.dark .nowc{background:var(--surface)}body.dark .how div{background:#223047}body.dark .how .i{background:var(--surface)}body.dark .ctxpage{background:#223047}
 
 /* ===== 공간 카드 등장·사라짐 (SPEC-02) ===== */
-.aic{transition:opacity .15s,padding .2s,min-width .2s}
+.aic{transition:none}.aic .t,.aic .v,.aic small{animation:aicTxt .15s ease}@keyframes aicTxt{from{opacity:0}}
 .aicall.hide{visibility:hidden}.aicall.hide .aic{pointer-events:none}
 .aicall.mini .aic:not(.hot):not(:hover),.aicall.moving .aic:not(.hot){min-width:0;padding:3px;background:transparent;box-shadow:none;backdrop-filter:none;border-color:transparent}
 .aicall.mini .aic:not(.hot):not(:hover) .t,.aicall.mini .aic:not(.hot):not(:hover) .v,.aicall.mini .aic:not(.hot):not(:hover) small,
 .aicall.moving .aic:not(.hot) .t,.aicall.moving .aic:not(.hot) .v,.aicall.moving .aic:not(.hot) small{display:none}
 .aicall.mini .aic:not(.hot):not(:hover) .n,.aicall.moving .aic:not(.hot) .n{width:20px;height:20px;border-radius:7px;font-size:11px;box-shadow:0 3px 10px rgba(91,75,214,.35)}
 .aicall.mini .aic:hover{z-index:300}
-.sptg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-3);cursor:pointer;user-select:none;white-space:nowrap}
+.ev-hd .sptg{margin-left:12px}.sptg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-3);cursor:pointer;user-select:none;white-space:nowrap}
 .sptg i{position:relative;width:26px;height:15px;border-radius:8px;background:#c7cede;transition:background .2s}
 .sptg i::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,.7,.2,1)}
 .sptg.on{color:#5b4bd6}.sptg.on i{background:var(--ai)}.sptg.on i::after{transform:translateX(11px)}
@@ -1863,18 +1864,17 @@ async function ask(q){
   ans.innerHTML=html;
   const ab=a.querySelector('.ab');
   if(sc.rpath)ab.insertAdjacentHTML('beforeend',rpathHTML());
-  ab.insertAdjacentHTML('beforeend','<div class="ev-hd" data-pin="S90-G-03">근거 · 공간에서 보기<span class="conf"><i></i>'+sc.conf+'</span></div><div class="evs">'+sc.ev.map((e,j)=>'<button class="ev" style="animation-delay:'+j*60+'ms" data-i="'+j+'">'+(e.c?'<span class="n">'+e.c+'</span>':'<span class="n" style="background:#c7cede">'+svgI(IC[e.k],10)+'</span>')+'<span class="t"><b>'+e.b+'</b><small>'+svgI(IC[e.k],10)+KLBL[e.k]+' · '+e.s+'</small></span></button>').join('')+'</div>');
+  ab.insertAdjacentHTML('beforeend','<div class="ev-hd" data-pin="S90-G-03">근거 · 공간에서 보기<span class="conf"><i></i>'+sc.conf+'</span>'+(sc.calls.length?'<label class="sptg'+($('#c3d')?' on':'')+'" data-pin="SPEC-02" title="3D와 도면에 근거 위치 표시">공간에 표시<i></i></label>':'')+'</div><div class="evs">'+sc.ev.map((e,j)=>'<button class="ev" style="animation-delay:'+j*60+'ms" data-i="'+j+'">'+(e.c?'<span class="n">'+e.c+'</span>':'<span class="n" style="background:#c7cede">'+svgI(IC[e.k],10)+'</span>')+'<span class="t"><b>'+e.b+'</b><small>'+svgI(IC[e.k],10)+KLBL[e.k]+' · '+e.s+'</small></span></button>').join('')+'</div>');
   const has3d=!!$('#c3d');
   if(sc.calls.length){
-    if(has3d){ab.insertAdjacentHTML('beforeend','<div class="spnote">'+svgI(IC.spark,14)+'근거 위치 '+sc.calls.length+'곳 · 3D와 도면<label class="sptg on" data-pin="SPEC-02">공간에 표시<i></i></label></div>');showSpatial(sc)}
-    else ab.insertAdjacentHTML('beforeend','<div class="spnote">'+svgI(IC['3d'],14)+'근거 위치 '+sc.calls.length+'곳을 3D에서 볼 수 있어요<button class="go3">3D에서 보기</button></div>');
+    if(has3d)showSpatial(sc);
   }
   ab.insertAdjacentHTML('beforeend','<div class="acts2" data-pin="S90-G-04">'+sc.acts.map(x=>'<button class="'+(x[2]?'pri':'')+'">'+svgI(IC[x[0]],13)+x[1]+'</button>').join('')+'</div><div class="fups">'+sc.fup.map(f=>'<button data-q="'+f+'">'+svgI('<path d="M5 12h14M13 6l6 6-6 6"/>',12)+f+'</button>').join('')+'</div><div class="fb"><button title="도움이 됐어요">'+svgI('<path d="M7 10v11H3V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/>',13)+'</button><button title="아쉬워요">'+svgI('<path d="M17 14V3h4v11zM17 14l-4 7a2 2 0 0 1-3-2l1-5H5a2 2 0 0 1-2-2l2-7a2 2 0 0 1 2-2h10"/>',13)+'</button><button title="복사">'+svgI('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',13)+'</button></div>');
   // bindings
   ab.querySelectorAll('.ev').forEach(b=>{const e=sc.ev[+b.dataset.i];
     b.onmouseenter=()=>linkTo(b,e.c);b.onmouseleave=()=>linkTo(null);
     b.onclick=()=>{if(e.tag){if(!$('#c3d')){location.hash='#/assets/workspace';setTimeout(()=>{showSpatial(sc);selectTag(e.tag,'ai')},700);return}selectTag(e.tag,'ai')}else if(e.doc){wsOpenPane('doc');toast('문서 뷰어에서 「'+e.b+'」를 열었어요.')}else if(e.k==='graph'){rvOpenImpact(AI.ctx||'0-36611-M-PP-01A')}else toast('「'+e.b+'」 상세를 열어요.')}});
-  const tg=ab.querySelector('.sptg');if(tg){tg._sc=sc;tg.onclick=e=>{e.preventDefault();spToggle(tg)}}
+  const tg=ab.querySelector('.sptg');if(tg){tg._sc=sc;tg.onclick=e=>{e.preventDefault();spToggle(tg)}}if(has3d&&sc.calls.length)spApply();
   const g3=ab.querySelector('.go3');if(g3)g3.onclick=()=>{location.hash='#/assets/workspace';setTimeout(()=>showSpatial(sc),700)};
   ab.querySelectorAll('.acts2 button').forEach(b=>b.onclick=()=>{if(b.textContent.includes('영향')){rvOpenImpact(AI.ctx||'0-36611-M-PP-01A');return}toast('「'+b.textContent+'」 — 다음 단계 화면으로 이어져요 (시안).')});
   ab.querySelectorAll('.rpath .nd').forEach(n=>n.onclick=()=>selectTag(n.dataset.tag,'ai'));const rg=ab.querySelector('.rpath .go');if(rg)rg.onclick=()=>rvOpenImpact(AI.ctx||'0-36611-M-PP-01A');
@@ -1907,10 +1907,10 @@ function posCalls(){const c=$('#aiCalls');if(!c||!AI.calls.length||!V3||typeof T
   const w=c.clientWidth,h=c.clientHeight;
   c.querySelectorAll('.aic').forEach(el=>{const k=AI.calls.find(x=>x.n==el.dataset.n);const p=TAG_POS[k.tag];if(!p)return;const v=new THREE.Vector3(p[0],2.5,p[1]).project(V3.camera);
     const x=(v.x+1)/2*w,y=(1-v.y)/2*h;const vis=v.z<1&&x>-40&&x<w+40&&y>40&&y<h+60;el.classList.toggle('off',!vis);el.style.left=x+'px';el.style.top=y+'px';el._x=x;el._y=y});
-  const placed=[];[...c.querySelectorAll('.aic:not(.off)')].sort((a,b)=>b._y-a._y).forEach(el=>{const W=el.offsetWidth,H=el.offsetHeight;let lift=0;for(let k=0;k<6;k++){const top=el._y-46-lift-H,hit=placed.some(p=>Math.abs(p.x-el._x)<(p.w+W)/2+8&&top<p.b+6&&top+H>p.t-6);if(!hit)break;lift+=H*0.5+10}el.style.setProperty('--lift',lift+'px');el.style.zIndex=el.classList.contains('hot')?200:100-Math.round(lift/10);placed.push({x:el._x,w:W,t:el._y-46-lift-H,b:el._y-46-lift})});
+  if(!c.classList.contains('mini')&&!c.classList.contains('moving')){const placed=[];[...c.querySelectorAll('.aic:not(.off)')].sort((a,b)=>b._y-a._y).forEach(el=>{const W=el.offsetWidth,H=el.offsetHeight;let lift=0;for(let k=0;k<6;k++){const top=el._y-46-lift-H,hit=placed.some(p=>Math.abs(p.x-el._x)<(p.w+W)/2+8&&top<p.b+6&&top+H>p.t-6);if(!hit)break;lift+=H*0.5+10}el.style.setProperty('--lift',lift+'px');el.style.zIndex=el.classList.contains('hot')?200:100-Math.round(lift/10);placed.push({x:el._x,w:W,t:el._y-46-lift-H,b:el._y-46-lift})});}
   if(AI.linkN)linkTo(AI.linkFrom,AI.linkN,true)}
 FRAME_HOOKS.push(posCalls);
-function linkTo(from,n,keep){const P=$('#aiPath'),E=$('#aiEnd');document.querySelectorAll('.aic.hot,.ev.hot').forEach(x=>x.classList.remove('hot'));
+function linkTo(from,n,keep){const P=$('#aiPath'),E=$('#aiEnd');document.querySelectorAll('.aic.hot,.ev.hot').forEach(x=>x.classList.remove('hot'));if(AI.spShow===false){P.setAttribute('d','');E.setAttribute('r',0);AI.linkN=null;return}
   if(!from||!n){P.setAttribute('d','');E.setAttribute('r',0);AI.linkN=null;return}
   const t=document.querySelector('.aic[data-n="'+n+'"]');if(!t||t.classList.contains('off')){P.setAttribute('d','');E.setAttribute('r',0);return}
   AI.linkFrom=from;AI.linkN=n;t.classList.add('hot');from.classList.add('hot');
@@ -2205,10 +2205,10 @@ function orbDragInit(o){if(o._drag)return;o._drag=1;
     document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)})}
 function orbDrop(id){if(AI.busy)return;selectTag(id,'orb');AI.ctx=id;AI.fresh=1;
   if(!AI.open)bbxToggle(true);else{renderCtx()}$('#bbxBody').innerHTML='';renderHome();
-  setTimeout(()=>orbPop(id),AI.open?650:650)}
+  setTimeout(()=>orbPop(id),800)}
 function orbPop(id){const pn=$('#c3d')&&$('#c3d').closest('.pane');if(!pn)return;orbPopClose();const t=XTAGS.find(x=>x[0]===id);if(!t)return;
   const d=document.createElement('div');d.className='opop';d.id='orbPop';d.dataset.tag=id;d.setAttribute('data-pin','S90-D6-03');
-  d.innerHTML='<div class="h"><b>'+rnName(id)+'</b><button aria-label="닫기">'+svgI('<path d="M6 6l12 12M18 6L6 18"/>',12)+'</button></div><small>'+id+' · '+t[1].replace(/\s*\(.*\)$/,'')+'</small><dl class="kv">'+tInfo(id).map(k=>'<dt>'+k[0]+'</dt><dd class="'+(k[2]?'w':'')+'">'+k[1]+'</dd>').join('')+'</dl><div class="cc"><span>3D '+t[4].length+'</span><span>도면 '+t[3].length+'</span><span>문서 '+t[2].length+'</span><span>관계 '+relCnt(id)+'</span></div><div class="ft">'+svgI(IC.spark,11)+'BITBOX 패널을 이 설비 기준으로 구성했어요</div>';
+  d.innerHTML='<div class="h"><b>'+rnName(id)+'</b><button aria-label="닫기">'+svgI('<path d="M6 6l12 12M18 6L6 18"/>',12)+'</button></div><small>'+id+' · '+t[1].replace(/\s*\(.*\)$/,'')+'</small><dl class="kv">'+tInfo(id).map(k=>'<dt>'+k[0]+'</dt><dd class="'+(k[2]?'w':'')+'">'+k[1]+'</dd>').join('')+'</dl><div class="cc"><span>3D '+t[4].length+'</span><span>도면 '+t[3].length+'</span><span>문서 '+t[2].length+'</span><span>관계 '+relCnt(id)+'</span></div>';
   pn.appendChild(d);d.querySelector('button').onclick=e=>{e.stopPropagation();orbPopClose()};d.addEventListener('pointerdown',e=>e.stopPropagation());posOrbPop();setTimeout(placePins,80)}
 function orbPopClose(){const d=$('#orbPop');if(d){d.remove();if(AI.calls.length)spMini(false)}}
 function posOrbPop(){const d=$('#orbPop'),cv=$('#c3d');if(!d||!cv||!V3||typeof THREE==='undefined')return;const p=TAG_POS[d.dataset.tag];if(!p)return;
