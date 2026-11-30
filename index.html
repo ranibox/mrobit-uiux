@@ -523,11 +523,7 @@ body.dark .note .id,body.dark .cfg-badge{background:#2a2112;color:#ffb347;border
 @keyframes orbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .aorb::after{content:"";position:absolute;left:50%;bottom:-8px;width:20px;margin-left:-10px!important;height:3px;margin-left:-7px;border-radius:50%;background:rgba(30,45,110,.22);animation:orbShadow 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes orbShadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.7);opacity:.5}}
-.aorb.saying:not(.nudge) .bot{animation:orbPinDrop .5s cubic-bezier(.3,.7,.2,1) both;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
-.aorb.saying:not(.nudge) .bot .eyes{transform:translate(-50%,-50%) rotate(45deg)}
-@keyframes orbPinDrop{0%{transform:rotate(-45deg) translate(4px,-4px) scale(.85)}60%{transform:rotate(-45deg) translate(-1px,1px) scale(1.06)}100%{transform:rotate(-45deg)}}
-.aorb.saying:not(.nudge)::after{animation:orbRipple 1s ease-out infinite;background:none;border:1.5px solid rgba(124,92,255,.7);height:6px;bottom:-9px}
-@keyframes orbRipple{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+
 .aorb .say{position:absolute;right:42px;top:-4px;white-space:nowrap;background:#fff;color:var(--text);font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px 10px 2px 10px;box-shadow:0 6px 18px rgba(15,23,42,.18);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
 .aorb.saying .say{opacity:1;transform:none}
 .aorb.away .say{right:auto;left:50%;top:-40px;transform:translateX(-50%)!important;border-radius:10px 10px 10px 2px}
@@ -1113,7 +1109,7 @@ const NOTES={
  'S02-R-03':{t:'영향 보기 — 멈추면 어디까지?',ch:'선택 설비를 시작점으로 하류 흐름 + 예비·계측 관계를 따라 영향 경로를 주황 흐르는 점선으로 순차 표시. 설비마다 영향 한 줄(「유량 −50%」 「자동 기동 · 약 30초」). 상단 요약: n곳 영향 · 계통 정지 여부 + [BITBOX 설명] [Live Brief에 추가]. 도면 기호도 같은 설비 주황 강조.',mo:'단계마다 0.32초 지연으로 퍼지는 연출, 점선 흐름 0.9초 루프.',em:'L2 — 연결 → 예측이 한 장면에',dev:'영향 범위 = 온톨로지 Layer 영향 분석 API(현재 MOCK). 영향 문구는 운전 로직·운전 데이터 결합 결과. API 없으면 「하류 n단계」만 표시.'},
  'S02-R-04':{t:'인스펙터 — 관계 목록',ch:'설비를 선택하면 인스펙터에 이름·상태·속성 + 관계를 [받는 곳 · 상류] [보내는 곳 · 하류] [예비 · 계측 · 제어]로 묶어 표시. 각 줄 = 검증 점 + 관계 동사 + 대상. 대상 클릭 → 그 설비로 이동. AI 추론 관계가 있으면 「확인 필요 n건 · 검토」. [그래프 뷰어에서 보기 →].',mo:'선택 바뀌면 내용만 교체.',em:'L0',dev:'좌측 레일 인스펙터 모드. 관계 데이터는 그래프 뷰어와 같은 API.'},
  'S90-G-06':{t:'BITBOX 답변 속 관계 경로',ch:'영향·연결 질문의 답에는 「관계 경로」 카드를 붙인다: 시작 설비(주황) → 경유 → 영향 설비(옅은 주황 + 영향 한 줄), 예비·제어 관계는 점선 화살표. 설비 칩 클릭 → 선택, [그래프 뷰어에서 영향 범위 보기] → 그래프 뷰어를 3D 옆에 넓게 열고 영향 보기 실행. 맥락 칩 참조 소스에 「관계」 추가.',mo:'카드는 답변 스트리밍 직후 등장.',em:'L1',dev:'BITBOX 응답에 path 배열(노드·관계 id) 포함. 문장 답변과 같은 근거를 그래프로 다시 보여주는 것.'},
- 'S90-D6-03':{t:'캐릭터(오브) 역할 — 끌어다 묻기 · 지목',ch:'① 끌어다 묻기(주 역할): 오브를 3D 설비나 도면 기호 위로 끌어다 놓으면 → 그 설비 위에 정보 팝업(이름·태그·핵심 값·연결 콘텐츠 수)이 뜨고 → BITBOX 패널이 그 설비의 콘텐츠(운전 데이터·3D·도면·문서·관계·정비)로 구성되어 열림. 끄는 동안 놓을 수 있는 설비에 보라 점선 링/기호 강조 + 「CCWP A에 물어보기」 라벨. 클릭만 하면 패널 열기. ② 지목: 답의 근거가 공간에 있으면 그 설비로 날아가 「여기예요」. 하지 않는 것: 상시 장식 움직임, 알람 대체, 판단 대행, 화면 가림, 먼저 말 걸기.',mo:'6px 이상 움직이면 드래그 시작(원래 자리 오브는 35% 투명), 놓은 뒤 3D 이동 0.65초 후 팝업, 팝업은 설비를 따라다니고 화면 밖이면 숨김.',em:'L2 — 「이거 뭐야?」를 손으로 묻는 감각',dev:'3D 판정 = 태그 위치 화면 투영 후 포인터와 70px 이내 최근접(실구현은 레이캐스트). 도면 판정 = elementFromPoint → 기호. 놓으면 selectTag + BITBOX 맥락 = 해당 태그 + 패널 홈 재구성(S90-G-07).'},
+ 'S90-D6-03':{t:'캐릭터(오브) 역할 — 끌어다 묻기',ch:'오브의 역할은 하나: 3D 설비나 도면 기호 위로 끌어다 놓으면 → 그 설비 위에 정보 팝업(이름·태그·핵심 값·연결 콘텐츠 수)이 뜨고 → BITBOX 패널이 그 설비의 콘텐츠로 구성되어 열림. 끄는 동안 놓을 수 있는 설비에 보라 점선 링/기호 강조 + 「CCWP A에 물어보기」 라벨. 클릭만 하면 패널 열기. 평소에는 3D 우하단에서 둥실 떠 있음(35px, 호버 시 15% 확대). 하지 않는 것: 「여기예요」 지목(11/30 삭제), 먼저 말 걸기, 상시 장식 움직임, 알람 대체, 판단 대행, 화면 가림.',mo:'6px 이상 움직이면 드래그 시작(원래 자리 오브는 35% 투명). 정보 팝업은 카메라 이동이 끝난 뒤 제자리에서 등장(SPEC-02).',em:'L2 — 「이거 뭐야?」를 손으로 묻는 감각',dev:'3D 판정 = 태그 위치 화면 투영 후 포인터와 70px 이내 최근접(실구현은 레이캐스트). 도면 판정 = elementFromPoint → 기호. 놓으면 selectTag + BITBOX 맥락 = 해당 태그 + 패널 홈 재구성(S90-G-07).'},
  'S90-G-07':{t:'설비 콘텐츠로 구성되는 BITBOX 패널',ch:'맥락 설비가 있으면 패널 첫 화면 = 「이 설비의 콘텐츠」 6칸(운전 데이터 · 3D 객체 · 도면 · 문서 · 관계 · 정비/자재) + 이 설비에 자주 묻는 질문 3개. 칸을 누르면 해당 뷰어로 이동(관계는 그래프 뷰어 선택 중심, 운전 데이터 이상치는 바로 질문). 헤더 캐릭터 삭제, 인사 캐릭터는 40px로 줄이고 제목을 오른쪽에, 답변 아바타는 20px 2D 아이콘.',mo:'오브로 놓았을 때만 칸이 60ms 간격으로 순차 등장.',em:'L1',dev:'콘텐츠 수 = 태그 연결 API(3D·도면·문서) + 온톨로지 관계 수. 이상치 표시는 운전 데이터 임계 기준.'},
  'S00-H-10':{t:'Start Hub — 데이터가 없을 때 (사용자 / 관리자)',ch:'연결된 데이터가 하나도 없으면 연결 현황 0 + 「미연결」, 검색창 비활성(「연결된 데이터가 없어 아직 검색할 수 없어요」). 가운데 [데이터 준비] 4단계: BITHUB 데이터 연결 → 도면 등록(EPnID 객체화) → 3D 모델 등록 → 태그 매핑 확인, 진행 막대 + 단계 상태. 사용자(고객)는 상태만, 관리자(위엠비)는 단계별 담당 + [설정화면에서 열기]. 오른쪽 [기다리는 동안]: 샘플 계통 둘러보기 · 사용 가이드 · 담당자 문의(관리자는 고객 담당자 초대). 인사말·서술형 없이 시스템 무드 유지.',mo:'진행 중 단계만 포인트 컬러, 완료는 초록 체크. 모든 단계 완료 시 일반 Start Hub로 전환.',em:'L1 — 비어 있어도 「무엇이 진행 중인지」 보인다',dev:'판정 = BITHUB 연결 태그 0 또는 도면 0. 역할 = 사용자 권한(설정화면 접근 가능 여부). 샘플 계통은 별도 테넌트/샘플 데이터셋, 상단 「샘플」 배지. 시안은 상단 [시안] 스위치로 3상태 비교.'},
  'S02-Z-01':{t:'통합 조회 첫 화면 — 선택 없음',ch:'진입 시 아무 설비도 선택하지 않는다(트리 모두 접힘, 3D 전체 보기, 도면 강조 없음, BITBOX 맥락 = 화면). 대신 볼 곳은 알려준다: 탐색 패널 위 계통 요약(설비·도면·3D 수 + 주의 1), 주의 설비 행에 주황 점, 3D 하단 안내 한 줄(클릭/오브 끌어다 놓기, 첫 선택 시 사라짐). 그래프 뷰어 = 계통 노선도 전체, [선택 중심]·[영향 보기]는 비활성(「설비를 선택하면 켜져요」). 문서 뷰어 = 이 계통 문서 목록. 인스펙터 = 계통 요약 + 주의 설비 바로가기.',mo:'안내 한 줄은 첫 선택 시 0.3초 페이드아웃.',em:'L0',dev:'마지막 선택 복원은 하지 않음(진입 = 계통 단위). 딥링크로 태그가 오면 그 태그 선택으로 시작.'},
@@ -1893,7 +1889,6 @@ function showSpatial(sc,noPoint){
   AI.calls=sc.calls.slice();AI.spSc=sc;AI.spShow=true;renderCalls();spApply();
   const first=sc.calls[0];if(first&&V3)aiFrame(sc.calls);
   document.querySelectorAll('#dwgSvg .sym').forEach(g=>g.classList.toggle('ai',sc.calls.some(c=>c.tag===g.dataset.tag)));
-  if(!noPoint)setTimeout(()=>orbPoint(first),900);
 }
 function aiFrame(calls){const ps=calls.map(c=>TAG_POS[c.tag]).filter(Boolean);if(!ps.length)return;
   const cx=ps.reduce((a,p)=>a+p[0],0)/ps.length,cz=ps.reduce((a,p)=>a+p[1],0)/ps.length;
@@ -1916,11 +1911,6 @@ function linkTo(from,n,keep){const P=$('#aiPath'),E=$('#aiEnd');document.querySe
   AI.linkFrom=from;AI.linkN=n;t.classList.add('hot');from.classList.add('hot');
   const a=from.getBoundingClientRect(),b=t.getBoundingClientRect();const x1=a.left,y1=a.top+a.height/2,x2=b.right,y2=b.top+b.height/2;
   P.setAttribute('d','M'+x1+','+y1+' C'+(x1-140)+','+y1+' '+(x2+140)+','+y2+' '+x2+','+y2);E.setAttribute('cx',x2);E.setAttribute('cy',y2);E.setAttribute('r',3.5)}
-function orbPoint(k){const o=$('#aorb'),cv=$('#c3d');if(!o||!cv||!k||!V3||typeof THREE==='undefined')return;const p=TAG_POS[k.tag];if(!p)return;
-  const cr=cv.getBoundingClientRect(),v=new THREE.Vector3(p[0],2.5,p[1]).project(V3.camera);if(v.z>1)return;
-  const sx=cr.left+(v.x+1)/2*cr.width,sy=cr.top+(1-v.y)/2*cr.height;o.style.transform='';const or=o.getBoundingClientRect();
-  const dx=sx-(or.left+or.width/2),dy=sy-or.bottom;o.style.transform='translate('+dx+'px,'+dy+'px)';o.classList.add('away');
-  setTimeout(()=>{o.classList.add('saying')},650);setTimeout(()=>{o.classList.remove('saying');o.style.transform='';o.classList.remove('away')},3200)}
 function initBitbox(){
   $('#bbxBtn').onclick=()=>bbxToggle();$('#bbxClose').onclick=()=>bbxToggle(false);
   $('#bbxNew').onclick=()=>{clearSpatial();$('#bbxBody').innerHTML='';renderHome()};
